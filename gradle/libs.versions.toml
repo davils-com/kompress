@@ -11,7 +11,7 @@ katalog = "2.0.0"
 coroutines = "1.11.0"
 kotlinx-io = "0.9.3"
 atomicfu = "0.33.0"
-jetbrains-annotations = "23.0.0"
+jetbrains-annotations = "26.1.0"
 
 # benchmark runtime, read by kompress.benchmark through findVersion; released together with the
 # kotlinx-benchmark plugin that Kreate brings along
