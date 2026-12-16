@@ -1,0 +1,34 @@
+public final class com/davils/kompress/brotli/Brotli : com/davils/kompress/core/Compression {
+	public fun <init> ()V
+	public fun <init> (Lcom/davils/kompress/brotli/BrotliOptions;Lcom/davils/kompress/core/DecompressionLimits;)V
+	public synthetic fun <init> (Lcom/davils/kompress/brotli/BrotliOptions;Lcom/davils/kompress/core/DecompressionLimits;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun compressing (Lkotlinx/io/RawSink;)Lkotlinx/io/RawSink;
+	public fun decompressing (Lkotlinx/io/RawSource;)Lkotlinx/io/RawSource;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getLimits ()Lcom/davils/kompress/core/DecompressionLimits;
+	public final fun getOptions ()Lcom/davils/kompress/brotli/BrotliOptions;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/kompress/brotli/BrotliOptions : com/davils/kore/core/validation/Validatable {
+	public static final field Companion Lcom/davils/kompress/brotli/BrotliOptions$Companion;
+	public static final field MAXIMUM_QUALITY I
+	public static final field MAXIMUM_WINDOW_BITS I
+	public static final field MINIMUM_QUALITY I
+	public static final field MINIMUM_WINDOW_BITS I
+	public fun <init> ()V
+	public fun <init> (II)V
+	public synthetic fun <init> (IIILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getQuality ()I
+	public final fun getWindowBits ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+	public fun validate (Lcom/davils/kore/core/validation/ValidationScope;)V
+}
+
+public final class com/davils/kompress/brotli/BrotliOptions$Companion {
+	public final fun getDefault ()Lcom/davils/kompress/brotli/BrotliOptions;
+}
+

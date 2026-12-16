@@ -1,0 +1,50 @@
+// Klib ABI Dump
+// Targets: [linuxX64, macosArm64, mingwX64, wasmJs]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <com.davils:kompress-brotli>
+final class com.davils.kompress.brotli/Brotli : com.davils.kompress.core/Compression { // com.davils.kompress.brotli/Brotli|null[0]
+    constructor <init>(com.davils.kompress.brotli/BrotliOptions = ..., com.davils.kompress.core/DecompressionLimits = ...) // com.davils.kompress.brotli/Brotli.<init>|<init>(com.davils.kompress.brotli.BrotliOptions;com.davils.kompress.core.DecompressionLimits){}[0]
+
+    final val limits // com.davils.kompress.brotli/Brotli.limits|{}limits[0]
+        final fun <get-limits>(): com.davils.kompress.core/DecompressionLimits // com.davils.kompress.brotli/Brotli.limits.<get-limits>|<get-limits>(){}[0]
+    final val options // com.davils.kompress.brotli/Brotli.options|{}options[0]
+        final fun <get-options>(): com.davils.kompress.brotli/BrotliOptions // com.davils.kompress.brotli/Brotli.options.<get-options>|<get-options>(){}[0]
+
+    final fun compressing(kotlinx.io/RawSink): kotlinx.io/RawSink // com.davils.kompress.brotli/Brotli.compressing|compressing(kotlinx.io.RawSink){}[0]
+    final fun decompressing(kotlinx.io/RawSource): kotlinx.io/RawSource // com.davils.kompress.brotli/Brotli.decompressing|decompressing(kotlinx.io.RawSource){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.davils.kompress.brotli/Brotli.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.davils.kompress.brotli/Brotli.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // com.davils.kompress.brotli/Brotli.toString|toString(){}[0]
+}
+
+final class com.davils.kompress.brotli/BrotliOptions : com.davils.kore.core.validation/Validatable { // com.davils.kompress.brotli/BrotliOptions|null[0]
+    constructor <init>(kotlin/Int = ..., kotlin/Int = ...) // com.davils.kompress.brotli/BrotliOptions.<init>|<init>(kotlin.Int;kotlin.Int){}[0]
+
+    final val quality // com.davils.kompress.brotli/BrotliOptions.quality|{}quality[0]
+        final fun <get-quality>(): kotlin/Int // com.davils.kompress.brotli/BrotliOptions.quality.<get-quality>|<get-quality>(){}[0]
+    final val windowBits // com.davils.kompress.brotli/BrotliOptions.windowBits|{}windowBits[0]
+        final fun <get-windowBits>(): kotlin/Int // com.davils.kompress.brotli/BrotliOptions.windowBits.<get-windowBits>|<get-windowBits>(){}[0]
+
+    final fun (com.davils.kore.core.validation/ValidationScope).validate() // com.davils.kompress.brotli/BrotliOptions.validate|validate@com.davils.kore.core.validation.ValidationScope(){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.davils.kompress.brotli/BrotliOptions.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.davils.kompress.brotli/BrotliOptions.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // com.davils.kompress.brotli/BrotliOptions.toString|toString(){}[0]
+
+    final object Companion { // com.davils.kompress.brotli/BrotliOptions.Companion|null[0]
+        final const val MAXIMUM_QUALITY // com.davils.kompress.brotli/BrotliOptions.Companion.MAXIMUM_QUALITY|{}MAXIMUM_QUALITY[0]
+            final fun <get-MAXIMUM_QUALITY>(): kotlin/Int // com.davils.kompress.brotli/BrotliOptions.Companion.MAXIMUM_QUALITY.<get-MAXIMUM_QUALITY>|<get-MAXIMUM_QUALITY>(){}[0]
+        final const val MAXIMUM_WINDOW_BITS // com.davils.kompress.brotli/BrotliOptions.Companion.MAXIMUM_WINDOW_BITS|{}MAXIMUM_WINDOW_BITS[0]
+            final fun <get-MAXIMUM_WINDOW_BITS>(): kotlin/Int // com.davils.kompress.brotli/BrotliOptions.Companion.MAXIMUM_WINDOW_BITS.<get-MAXIMUM_WINDOW_BITS>|<get-MAXIMUM_WINDOW_BITS>(){}[0]
+        final const val MINIMUM_QUALITY // com.davils.kompress.brotli/BrotliOptions.Companion.MINIMUM_QUALITY|{}MINIMUM_QUALITY[0]
+            final fun <get-MINIMUM_QUALITY>(): kotlin/Int // com.davils.kompress.brotli/BrotliOptions.Companion.MINIMUM_QUALITY.<get-MINIMUM_QUALITY>|<get-MINIMUM_QUALITY>(){}[0]
+        final const val MINIMUM_WINDOW_BITS // com.davils.kompress.brotli/BrotliOptions.Companion.MINIMUM_WINDOW_BITS|{}MINIMUM_WINDOW_BITS[0]
+            final fun <get-MINIMUM_WINDOW_BITS>(): kotlin/Int // com.davils.kompress.brotli/BrotliOptions.Companion.MINIMUM_WINDOW_BITS.<get-MINIMUM_WINDOW_BITS>|<get-MINIMUM_WINDOW_BITS>(){}[0]
+
+        final val Default // com.davils.kompress.brotli/BrotliOptions.Companion.Default|{}Default[0]
+            final fun <get-Default>(): com.davils.kompress.brotli/BrotliOptions // com.davils.kompress.brotli/BrotliOptions.Companion.Default.<get-Default>|<get-Default>(){}[0]
+    }
+}
