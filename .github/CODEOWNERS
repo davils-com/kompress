@@ -1,0 +1,25 @@
+# Default owner for everything in the repository.
+*                                     @davils-com/maintainers
+
+# The build's own logic and the published API surface change what consumers get.
+/build-logic/                         @davils-com/maintainers
+/gradle/                              @davils-com/maintainers
+/kompress-core/api/                   @davils-com/maintainers
+/kompress-core/src/jvmMain/java/      @davils-com/maintainers
+/kompress-deflate/api/                @davils-com/maintainers
+/kompress-deflate/src/jvmMain/java/   @davils-com/maintainers
+/kompress-gzip/api/                   @davils-com/maintainers
+/kompress-gzip/src/jvmMain/java/      @davils-com/maintainers
+/kompress-zip/api/                    @davils-com/maintainers
+/kompress-zip/src/jvmMain/java/       @davils-com/maintainers
+/kompress-tar/api/                    @davils-com/maintainers
+/kompress-tar/src/jvmMain/java/       @davils-com/maintainers
+/kompress-brotli/api/                 @davils-com/maintainers
+/kompress-brotli/src/jvmMain/java/    @davils-com/maintainers
+
+# Anything that decides what CI trusts or what leaves the build.
+/.github/workflows/                   @davils-com/maintainers
+/.github/kotlin-workflow.yml          @davils-com/maintainers
+/detekt.yaml                          @davils-com/maintainers
+/trivy-secret.yaml                    @davils-com/maintainers
+/SECURITY.md                          @davils-com/maintainers

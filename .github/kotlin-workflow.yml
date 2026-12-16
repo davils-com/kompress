@@ -1,0 +1,217 @@
+#
+# Copyright 2026 Davils
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+#
+
+# What the pipeline of kompress does. Every key overrides a default of
+# actions/plan/defaults.yml in davils-com/kotlin-workflow; a key that is not there stops the run.
+version: 1
+gradle:
+  args: ["--stacktrace"]
+
+check:
+  tasks: [check]
+  reproducible:
+    clean-tasks: [":kompress-core:clean", ":kompress-deflate:clean", ":kompress-gzip:clean", ":kompress-zip:clean", ":kompress-tar:clean", ":kompress-brotli:clean"]
+    tasks: [":kompress-core:jvmJar", ":kompress-deflate:jvmJar", ":kompress-gzip:jvmJar", ":kompress-zip:jvmJar", ":kompress-tar:jvmJar", ":kompress-brotli:jvmJar"]
+    artifacts:
+      - "kompress-core/build/libs/*.jar"
+      - "kompress-deflate/build/libs/*.jar"
+      - "kompress-gzip/build/libs/*.jar"
+      - "kompress-zip/build/libs/*.jar"
+      - "kompress-tar/build/libs/*.jar"
+      - "kompress-brotli/build/libs/*.jar"
+
+policy:
+  # Paths, line breaks and file systems differ on Windows, which the archive formats must handle, so develop, main and
+  # a tag run there too. develop also runs on macOS, the only host whose tests reach the macosArm64 target.
+  # kotlin-workflow makes it an optional runner there, which runs only the tests of its own platform and holds nothing
+  # up.
+  push-develop:
+    stages: [check, snapshot]
+    os: [ubuntu-latest, windows-latest, macos-latest]
+    overrides:
+      check:
+        reproducible: { enabled: true }
+  push-main:
+    os: [ubuntu-latest, windows-latest]
+    overrides:
+      check:
+        reproducible: { enabled: true }
+  tag:
+    os: [ubuntu-latest, windows-latest]
+
+security:
+  gradle:
+    tasks: ["kreateAssurance"]
+  dependency-submission:
+    enabled: false
+
+# The macosArm64 klibs need a macOS host, which builds every other target too.
+publish:
+  runs-on: macos-latest
+  build-tasks: [assemble]
+  tasks:
+    - ":kompress-core:publishAllPublicationsToDavilsRepository"
+    - ":kompress-deflate:publishAllPublicationsToDavilsRepository"
+    - ":kompress-gzip:publishAllPublicationsToDavilsRepository"
+    - ":kompress-zip:publishAllPublicationsToDavilsRepository"
+    - ":kompress-tar:publishAllPublicationsToDavilsRepository"
+    - ":kompress-brotli:publishAllPublicationsToDavilsRepository"
+    - ":kompress-bom:publishAllPublicationsToDavilsRepository"
+
+snapshot:
+  # kompress's own build makes every build without a release tag a snapshot.
+  kreate-snapshot: false
+
+release:
+  publications:
+    discovery: explicit
+    # In upload order: the publication of every target before the multiplatform publication that names them.
+    list:
+      - path: com/davils/kompress-core-jvm
+        artifact: kompress-core-jvm
+        task: ":kompress-core:publishJvmPublicationToDavilsRepository"
+      - path: com/davils/kompress-core-wasm-js
+        artifact: kompress-core-wasm-js
+        task: ":kompress-core:publishWasmJsPublicationToDavilsRepository"
+      - path: com/davils/kompress-core-linuxx64
+        artifact: kompress-core-linuxx64
+        task: ":kompress-core:publishLinuxX64PublicationToDavilsRepository"
+      - path: com/davils/kompress-core-macosarm64
+        artifact: kompress-core-macosarm64
+        task: ":kompress-core:publishMacosArm64PublicationToDavilsRepository"
+      - path: com/davils/kompress-core-mingwx64
+        artifact: kompress-core-mingwx64
+        task: ":kompress-core:publishMingwX64PublicationToDavilsRepository"
+      - path: com/davils/kompress-core
+        artifact: kompress-core
+        task: ":kompress-core:publishKotlinMultiplatformPublicationToDavilsRepository"
+      - path: com/davils/kompress-deflate-jvm
+        artifact: kompress-deflate-jvm
+        task: ":kompress-deflate:publishJvmPublicationToDavilsRepository"
+      - path: com/davils/kompress-deflate-wasm-js
+        artifact: kompress-deflate-wasm-js
+        task: ":kompress-deflate:publishWasmJsPublicationToDavilsRepository"
+      - path: com/davils/kompress-deflate-linuxx64
+        artifact: kompress-deflate-linuxx64
+        task: ":kompress-deflate:publishLinuxX64PublicationToDavilsRepository"
+      - path: com/davils/kompress-deflate-macosarm64
+        artifact: kompress-deflate-macosarm64
+        task: ":kompress-deflate:publishMacosArm64PublicationToDavilsRepository"
+      - path: com/davils/kompress-deflate-mingwx64
+        artifact: kompress-deflate-mingwx64
+        task: ":kompress-deflate:publishMingwX64PublicationToDavilsRepository"
+      - path: com/davils/kompress-deflate
+        artifact: kompress-deflate
+        task: ":kompress-deflate:publishKotlinMultiplatformPublicationToDavilsRepository"
+      - path: com/davils/kompress-gzip-jvm
+        artifact: kompress-gzip-jvm
+        task: ":kompress-gzip:publishJvmPublicationToDavilsRepository"
+      - path: com/davils/kompress-gzip-wasm-js
+        artifact: kompress-gzip-wasm-js
+        task: ":kompress-gzip:publishWasmJsPublicationToDavilsRepository"
+      - path: com/davils/kompress-gzip-linuxx64
+        artifact: kompress-gzip-linuxx64
+        task: ":kompress-gzip:publishLinuxX64PublicationToDavilsRepository"
+      - path: com/davils/kompress-gzip-macosarm64
+        artifact: kompress-gzip-macosarm64
+        task: ":kompress-gzip:publishMacosArm64PublicationToDavilsRepository"
+      - path: com/davils/kompress-gzip-mingwx64
+        artifact: kompress-gzip-mingwx64
+        task: ":kompress-gzip:publishMingwX64PublicationToDavilsRepository"
+      - path: com/davils/kompress-gzip
+        artifact: kompress-gzip
+        task: ":kompress-gzip:publishKotlinMultiplatformPublicationToDavilsRepository"
+      - path: com/davils/kompress-zip-jvm
+        artifact: kompress-zip-jvm
+        task: ":kompress-zip:publishJvmPublicationToDavilsRepository"
+      - path: com/davils/kompress-zip-wasm-js
+        artifact: kompress-zip-wasm-js
+        task: ":kompress-zip:publishWasmJsPublicationToDavilsRepository"
+      - path: com/davils/kompress-zip-linuxx64
+        artifact: kompress-zip-linuxx64
+        task: ":kompress-zip:publishLinuxX64PublicationToDavilsRepository"
+      - path: com/davils/kompress-zip-macosarm64
+        artifact: kompress-zip-macosarm64
+        task: ":kompress-zip:publishMacosArm64PublicationToDavilsRepository"
+      - path: com/davils/kompress-zip-mingwx64
+        artifact: kompress-zip-mingwx64
+        task: ":kompress-zip:publishMingwX64PublicationToDavilsRepository"
+      - path: com/davils/kompress-zip
+        artifact: kompress-zip
+        task: ":kompress-zip:publishKotlinMultiplatformPublicationToDavilsRepository"
+      - path: com/davils/kompress-tar-jvm
+        artifact: kompress-tar-jvm
+        task: ":kompress-tar:publishJvmPublicationToDavilsRepository"
+      - path: com/davils/kompress-tar-wasm-js
+        artifact: kompress-tar-wasm-js
+        task: ":kompress-tar:publishWasmJsPublicationToDavilsRepository"
+      - path: com/davils/kompress-tar-linuxx64
+        artifact: kompress-tar-linuxx64
+        task: ":kompress-tar:publishLinuxX64PublicationToDavilsRepository"
+      - path: com/davils/kompress-tar-macosarm64
+        artifact: kompress-tar-macosarm64
+        task: ":kompress-tar:publishMacosArm64PublicationToDavilsRepository"
+      - path: com/davils/kompress-tar-mingwx64
+        artifact: kompress-tar-mingwx64
+        task: ":kompress-tar:publishMingwX64PublicationToDavilsRepository"
+      - path: com/davils/kompress-tar
+        artifact: kompress-tar
+        task: ":kompress-tar:publishKotlinMultiplatformPublicationToDavilsRepository"
+      - path: com/davils/kompress-brotli-jvm
+        artifact: kompress-brotli-jvm
+        task: ":kompress-brotli:publishJvmPublicationToDavilsRepository"
+      - path: com/davils/kompress-brotli-wasm-js
+        artifact: kompress-brotli-wasm-js
+        task: ":kompress-brotli:publishWasmJsPublicationToDavilsRepository"
+      - path: com/davils/kompress-brotli-linuxx64
+        artifact: kompress-brotli-linuxx64
+        task: ":kompress-brotli:publishLinuxX64PublicationToDavilsRepository"
+      - path: com/davils/kompress-brotli-macosarm64
+        artifact: kompress-brotli-macosarm64
+        task: ":kompress-brotli:publishMacosArm64PublicationToDavilsRepository"
+      - path: com/davils/kompress-brotli-mingwx64
+        artifact: kompress-brotli-mingwx64
+        task: ":kompress-brotli:publishMingwX64PublicationToDavilsRepository"
+      - path: com/davils/kompress-brotli
+        artifact: kompress-brotli
+        task: ":kompress-brotli:publishKotlinMultiplatformPublicationToDavilsRepository"
+      - path: com/davils/kompress-bom
+        artifact: kompress-bom
+        task: ":kompress-bom:publishMavenPublicationToDavilsRepository"
+  attest:
+    subjects:
+      - "kompress-core/build/libs/*.jar"
+      - "kompress-core/build/libs/*.klib"
+      - "kompress-deflate/build/libs/*.jar"
+      - "kompress-deflate/build/libs/*.klib"
+      - "kompress-gzip/build/libs/*.jar"
+      - "kompress-gzip/build/libs/*.klib"
+      - "kompress-zip/build/libs/*.jar"
+      - "kompress-zip/build/libs/*.klib"
+      - "kompress-tar/build/libs/*.jar"
+      - "kompress-tar/build/libs/*.klib"
+      - "kompress-brotli/build/libs/*.jar"
+      - "kompress-brotli/build/libs/*.klib"
+  github-release:
+    enabled: false
+
+# How a pull request of Dependabot repairs itself, see CONTRIBUTING.md, "Changing a Dependency".
+dependencies:
+  lock:
+    invocations:
+      - ["kreateResolveAndLockAll", ":build-logic:dependencies", "--write-locks", "--no-configuration-cache"]
+  verification:
+    tasks: [check]

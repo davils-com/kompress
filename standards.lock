@@ -1,0 +1,97 @@
+{
+    "schemaVersion": 1,
+    "standards": [
+        {
+            "id": "document:ieee-std-1003.1",
+            "reviewedOn": "2026-12-16",
+            "note": "ustar and pax of kompress-tar, reviewed for kompress 1.0.0",
+            "snapshot": {
+                "title": "document:ieee-std-1003.1",
+                "withdrawn": false,
+                "replacedBy": [],
+                "updatedBy": [],
+                "errata": {},
+                "fingerprint": "sha256:398b008eab3110cd482eee2e62797adaf915405e488b1f36bc73fc2a29591efb"
+            }
+        },
+        {
+            "id": "document:pkware-appnote",
+            "reviewedOn": "2026-12-16",
+            "note": "zip format 6.3.10 of kompress-zip, reviewed for kompress 1.0.0",
+            "snapshot": {
+                "title": "document:pkware-appnote",
+                "withdrawn": false,
+                "replacedBy": [],
+                "updatedBy": [],
+                "errata": {},
+                "fingerprint": "sha256:5849a1be79e3b3cd56a7498b911b4b8be5b9574908d68671750b733b0fb81460"
+            }
+        },
+        {
+            "id": "rfc:1950",
+            "reviewedOn": "2026-12-16",
+            "note": "zlib container of kompress-deflate, reviewed for kompress 1.0.0",
+            "snapshot": {
+                "title": "ZLIB Compressed Data Format Specification version 3.3",
+                "status": "INFORMATIONAL",
+                "published": "May 1996",
+                "withdrawn": false,
+                "replacedBy": [],
+                "updatedBy": [],
+                "errata": {}
+            }
+        },
+        {
+            "id": "rfc:1951",
+            "reviewedOn": "2026-12-16",
+            "note": "DEFLATE decoder and encoder of kompress-deflate, reviewed for kompress 1.0.0",
+            "snapshot": {
+                "title": "DEFLATE Compressed Data Format Specification version 1.3",
+                "status": "INFORMATIONAL",
+                "published": "May 1996",
+                "withdrawn": false,
+                "replacedBy": [],
+                "updatedBy": [],
+                "errata": {
+                    "7764": "REPORTED",
+                    "8429": "REPORTED"
+                }
+            }
+        },
+        {
+            "id": "rfc:1952",
+            "reviewedOn": "2026-12-16",
+            "note": "gzip members of kompress-gzip, reviewed for kompress 1.0.0",
+            "snapshot": {
+                "title": "GZIP file format specification version 4.3",
+                "status": "INFORMATIONAL",
+                "published": "May 1996",
+                "withdrawn": false,
+                "replacedBy": [],
+                "updatedBy": [],
+                "errata": {
+                    "7517": "VERIFIED"
+                }
+            }
+        },
+        {
+            "id": "rfc:7932",
+            "reviewedOn": "2026-12-16",
+            "note": "Brotli decoder and encoder with the static dictionary of appendix A, reviewed for kompress 1.0.0",
+            "snapshot": {
+                "title": "Brotli Compressed Data Format",
+                "status": "INFORMATIONAL",
+                "published": "July 2016",
+                "withdrawn": false,
+                "replacedBy": [],
+                "updatedBy": [
+                    "RFC9841"
+                ],
+                "errata": {
+                    "5948": "VERIFIED",
+                    "6977": "REPORTED"
+                }
+            }
+        }
+    ]
+}

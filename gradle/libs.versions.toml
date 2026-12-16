@@ -1,0 +1,62 @@
+[versions]
+# kotlin and build
+kotlin = "2.5.0"
+kreate = "5.12.0"
+
+# davils
+kore = "3.4.1"
+katalog = "2.0.0"
+
+# kotlinx
+coroutines = "1.11.0"
+kotlinx-io = "0.9.3"
+atomicfu = "0.33.0"
+jetbrains-annotations = "23.0.0"
+
+# benchmark runtime, read by kompress.benchmark through findVersion; released together with the
+# kotlinx-benchmark plugin that Kreate brings along
+#noinspection UnusedVersionCatalogEntry
+kotlinx-benchmark = "0.5.0"
+#noinspection UnusedVersionCatalogEntry
+jmh = "1.37"
+
+# classpath patches to fix vulnerabilities, read by kompress.tool-classpaths through findVersion
+#noinspection UnusedVersionCatalogEntry
+tooling-jackson = "2.23.1"
+#noinspection UnusedVersionCatalogEntry
+tooling-bouncycastle = "1.87"
+#noinspection UnusedVersionCatalogEntry
+tooling-opentelemetry = "1.69.0"
+#noinspection UnusedVersionCatalogEntry
+tooling-guava = "33.8.0-jre"
+#noinspection UnusedVersionCatalogEntry
+tooling-lz4 = "1.16.0"
+
+[libraries]
+# kore
+kore-core = { module = "com.davils:kore-core", version.ref = "kore" }
+kore-testing = { module = "com.davils:kore-testing", version.ref = "kore" }
+
+# katalog: the disk, through which archives are read from files and extracted, on the JVM and Kotlin/Native
+katalog-files = { module = "com.davils:katalog-files", version.ref = "katalog" }
+
+# coroutines: the suspending input and output of streams and archives, and runTest in the tests
+kotlinx-coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "coroutines" }
+kotlinx-coroutines-test = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-test", version.ref = "coroutines" }
+
+# io: the sources and sinks every format reads and writes, and the file system archives are extracted to
+kotlinx-io-core = { module = "org.jetbrains.kotlinx:kotlinx-io-core", version.ref = "kotlinx-io" }
+# atomicfu: lifted by a constraint, so Kore, the coroutines and kotlinx-io share one version on every target
+kotlinx-atomicfu = { module = "org.jetbrains.kotlinx:atomicfu", version.ref = "atomicfu" }
+# annotations: lifted by a constraint on the empty main class path of the benchmarks, to the version of the coroutines
+jetbrains-annotations = { module = "org.jetbrains:annotations", version.ref = "jetbrains-annotations" }
+
+# actual plugins, but needed as dependencies in build-logic
+kotlin-gradle-plugin = { module = "org.jetbrains.kotlin:kotlin-gradle-plugin", version.ref = "kotlin" }
+kreate-gradle-plugin = { module = "com.davils.kreate:com.davils.kreate.gradle.plugin", version.ref = "kreate" }
+
+[bundles]
+build-logic = [
+    "kotlin-gradle-plugin",
+    "kreate-gradle-plugin"
+]

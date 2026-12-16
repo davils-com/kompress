@@ -1,0 +1,7 @@
+kompress
+Copyright 2026 Davils
+
+This product includes software developed by Davils (https://davils.com).
+
+kompress-brotli contains the static dictionary and the word transforms of Brotli, as RFC 7932 publishes them,
+Copyright 2016 Google Inc., licensed under the MIT License. See THIRDPARTY.md.
