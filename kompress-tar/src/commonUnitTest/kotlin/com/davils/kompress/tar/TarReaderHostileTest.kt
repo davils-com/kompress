@@ -122,7 +122,7 @@ class TarReaderHostileTest : FunSpec({
                 NEGATIVE_SIZE to CompressionFailure.Corrupt,
                 BIG_SIZE to CompressionFailure.Truncated,
             ),
-        ) { (size, failure) ->
+        ) { [size, failure] ->
             refusal(ustar().withHeader(block = 0, offset = SIZE_OFFSET, text = size)) shouldBe
                 failure
         }
@@ -150,7 +150,7 @@ class TarReaderHostileTest : FunSpec({
 
     test("an archive truncated anywhere is refused") {
         listOf(archive(USTAR_SMALL), archive(PAX_LONG), archive(GNU_LONG)).forEach { bytes ->
-            for (length in 0 until bytes.size) {
+            for (length in bytes.indices) {
                 refusal(bytes.copyOf(length)) shouldBe CompressionFailure.Truncated
             }
         }
@@ -220,7 +220,7 @@ class TarReaderHostileTest : FunSpec({
         val rooted = base
             .withHeader(block = 0, offset = NAME_OFFSET, text = field("./", NAME_LENGTH))
             .withHeader(block = 1, offset = NAME_OFFSET, text = field("././xx/f", NAME_LENGTH))
-        entries(rooted).map { (entry, _) -> entry.path.value } shouldBe listOf("xx/f")
+        entries(rooted).map { [entry, _] -> entry.path.value } shouldBe listOf("xx/f")
         val dot = base.withHeader(block = 0, offset = NAME_OFFSET, text = field(".", NAME_LENGTH))
         entries(dot) shouldHaveSize 1
         refusal(base.withHeader(block = 0, offset = NAME_OFFSET, text = field("", NAME_LENGTH))) shouldBe
@@ -263,7 +263,7 @@ class TarReaderHostileTest : FunSpec({
                 "12345" to CompressionFailure.Corrupt,
                 "9 a=b\n" to CompressionFailure.Corrupt,
             ),
-        ) { (records, failure) -> refusal(paxArchive(records)) shouldBe failure }
+        ) { [records, failure] -> refusal(paxArchive(records)) shouldBe failure }
         refusal(paxArchive(records = record("size=1"), type = 'g')) shouldBe CompressionFailure.Unsupported
     }
 

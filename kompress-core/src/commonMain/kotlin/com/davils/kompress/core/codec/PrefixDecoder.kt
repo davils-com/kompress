@@ -141,7 +141,7 @@ public class PrefixDecoder private constructor(
         }
     }
 
-    private class TableBuilder(private val rootBits: Int, private val maximumBits: Int) {
+    private class TableBuilder(private val rootBits: Int, maximumBits: Int) {
         private val subBits = maximumBits - rootBits
         private var entries = IntArray(1 shl rootBits)
         private var size = 1 shl rootBits

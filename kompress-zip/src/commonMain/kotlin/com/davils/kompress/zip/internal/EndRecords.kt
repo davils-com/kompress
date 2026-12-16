@@ -83,7 +83,7 @@ private fun endIndexIn(tail: ByteArray): Int {
 
 private suspend fun directoryOf(input: RandomAccessInput, record: ByteArray, position: Long): DirectoryBounds {
     val locator = locatorBefore(input = input, position = position)
-    if (locator == null) return plainDirectory(record = record, position = position)
+        ?: return plainDirectory(record = record, position = position)
     return zip64Directory(
         input = input,
         record = record,

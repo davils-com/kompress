@@ -26,7 +26,6 @@ internal const val ZLIB_CHECK_DIVISOR: Int = 31
 internal const val ZLIB_PRESET_DICTIONARY: Int = 0x20
 internal const val ZLIB_LEVEL_SHIFT: Int = 6
 internal const val INT_BYTES: Int = 4
-internal const val UNSIGNED_INT_MASK: Long = 0xFFFFFFFFL
 
 private val levelFlags: IntArray = intArrayOf(0, 0, 1, 1, 1, 1, 2, 3, 3, 3)
 

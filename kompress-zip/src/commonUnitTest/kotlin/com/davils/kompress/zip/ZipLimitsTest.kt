@@ -45,15 +45,17 @@ private const val DEFAULT_ENTRIES: Int = 65_536
 private const val FIELD_HEADER: Int = 4
 private const val UNKNOWN_ID: Byte = 0x55
 
-private fun entries(count: Int): ByteArray {
-    val archive = RawArchive(List(count) { index -> RawEntry(name = "e$index", content = ByteArray(CONTENT_BYTES)) })
+private fun entries(): ByteArray {
+    val archive = RawArchive(List(ENTRIES) { index -> RawEntry(name = "e$index", content = ByteArray(CONTENT_BYTES)) })
     return archive.build().toByteArray()
 }
 
 private fun named(name: String): RawArchive = RawArchive(RawEntry(name = name, content = ByteArray(0)))
 
-private fun extraOf(length: Int): ByteArray =
-    byteArrayOf(UNKNOWN_ID, UNKNOWN_ID, (length - FIELD_HEADER).toByte(), 0) + ByteArray(length - FIELD_HEADER)
+private fun extra(): ByteArray {
+    val dataBytes = EXTRA_BYTES - FIELD_HEADER
+    return byteArrayOf(UNKNOWN_ID, UNKNOWN_ID, dataBytes.toByte(), 0) + ByteArray(dataBytes)
+}
 
 class ZipLimitsTest : FunSpec({
     test("has documented defaults") {
@@ -101,7 +103,7 @@ class ZipLimitsTest : FunSpec({
     }
 
     test("bounds the number of entries") {
-        val bytes = ByteString(entries(ENTRIES))
+        val bytes = ByteString(entries())
         open(bytes = bytes, limits = ZipLimits(maximumEntries = ENTRIES)).entries.size shouldBe ENTRIES
         shouldRefuse(
             bytes = bytes,
@@ -128,9 +130,9 @@ class ZipLimitsTest : FunSpec({
 
     test("bounds the extra fields of both headers") {
         val central = named("a")
-        central.entries.single().centralExtra = extraOf(EXTRA_BYTES)
+        central.entries.single().centralExtra = extra()
         val local = named("a")
-        local.entries.single().localExtra = extraOf(EXTRA_BYTES)
+        local.entries.single().localExtra = extra()
         listOf(central.build(), local.build()).forEach { bytes ->
             open(bytes = bytes, limits = ZipLimits(maximumExtraBytes = EXTRA_BYTES)).entries.size shouldBe 1
             shouldRefuse(
@@ -157,7 +159,7 @@ class ZipLimitsTest : FunSpec({
     }
 
     test("bounds the total size of all entries") {
-        val bytes = ByteString(entries(ENTRIES))
+        val bytes = ByteString(entries())
         val total = (ENTRIES * CONTENT_BYTES).toLong()
         open(bytes = bytes, limits = ZipLimits(maximumTotalBytes = total)).entries.size shouldBe ENTRIES
         shouldRefuse(

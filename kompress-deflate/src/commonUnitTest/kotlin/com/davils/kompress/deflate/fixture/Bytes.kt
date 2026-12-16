@@ -52,10 +52,6 @@ internal fun hex(value: String): ByteString = ByteString(
 
 internal fun hexOf(bytes: ByteString): String = bytes.toByteArray().toHexString()
 
-internal fun bytesOf(vararg values: Int): ByteString = ByteString(
-    ByteArray(values.size) { index -> values[index].toByte() },
-)
-
 internal fun refusal(compression: Compression, data: ByteString): CompressionFailure =
     shouldThrow<CompressionException> { compression.decompress(data) }.failure
 

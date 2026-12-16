@@ -75,7 +75,7 @@ class ZlibTest : FunSpec({
     }
 
     test("the header carries the level as RFC 1950 assigns it") {
-        for ((level, header) in headers) {
+        for ([level, header] in headers) {
             val compressed = Zlib(options = DeflateOptions(level)).compress(text)
             hexOf(compressed.head(HEADER_BYTES)) shouldBe header
             zlib.decompress(compressed) shouldBe text

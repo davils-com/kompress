@@ -33,13 +33,13 @@ private const val SMALL_BYTES: Long = 2L
 
 class TarValuesTest : FunSpec({
     test("entries compare, hash and show every property") {
-        val (file, link) = entries(archive(USTAR_SMALL)).map { (entry, _) -> entry }
+        val [file, link] = entries(archive(USTAR_SMALL)).map { [entry, _] -> entry }
         val again = entries(archive(USTAR_SMALL)).first().first
         file shouldBe again
         file.hashCode() shouldBe again.hashCode()
         file shouldNotBe link
         file shouldNotBe Any()
-        val (first, second) = entries(archive(PYTHON_PAX_GLOBAL)).map { (entry, _) -> entry }
+        val [first, second] = entries(archive(PYTHON_PAX_GLOBAL)).map { [entry, _] -> entry }
         first shouldNotBe second
         file.toString() shouldContain "linkTarget=none"
         link.toString() shouldContain "userName=\"root\""

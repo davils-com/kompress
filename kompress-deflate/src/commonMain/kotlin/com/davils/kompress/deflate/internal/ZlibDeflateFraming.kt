@@ -14,12 +14,9 @@
  * limitations under the License.
  */
 
-@file:OptIn(DavilsInternal::class)
-
 package com.davils.kompress.deflate.internal
 
 import com.davils.kompress.core.checksum.Adler32
-import com.davils.kore.core.annotation.DavilsInternal
 import kotlinx.io.Sink
 
 internal class ZlibDeflateFraming(private val level: Int, private val dictionaryId: Long?) : DeflateFraming {

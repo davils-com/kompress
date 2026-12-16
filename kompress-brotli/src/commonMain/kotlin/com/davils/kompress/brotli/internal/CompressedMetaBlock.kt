@@ -50,16 +50,28 @@ internal class CompressedMetaBlock(
     }
 
     private fun step(budget: Int): Int = when (phase) {
-        Phase.Command -> readCommand()
-        Phase.Literals -> literals(budget)
-        Phase.Copy -> copy(budget)
-        Phase.Word -> word(budget)
+        Phase.Command -> {
+            readCommand()
+            0
+        }
+
+        Phase.Literals -> {
+            literals(budget)
+        }
+
+        Phase.Copy -> {
+            copy(budget)
+        }
+
+        Phase.Word -> {
+            word(budget)
+        }
     }
 
-    private fun readCommand(): Int {
+    private fun readCommand() {
         if (remaining == 0) {
             isFinished = true
-            return 0
+            return
         }
         val symbol = codes.commands.decode(reader)
         val insertCode = LengthCodes.insertCodeOf(symbol)
@@ -71,7 +83,6 @@ internal class CompressedMetaBlock(
         pendingLiterals = insertLength
         phase = Phase.Literals
         if (insertLength == 0) afterLiterals()
-        return 0
     }
 
     private fun literals(budget: Int): Int {

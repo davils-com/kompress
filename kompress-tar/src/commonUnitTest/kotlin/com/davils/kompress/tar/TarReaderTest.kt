@@ -16,7 +16,6 @@
 
 package com.davils.kompress.tar
 
-import com.davils.kompress.core.ByteInput
 import com.davils.kompress.core.EntryPath
 import com.davils.kompress.tar.fixture.GNU_LONG
 import com.davils.kompress.tar.fixture.GNU_LONG_LINK
@@ -65,8 +64,8 @@ class TarReaderTest : FunSpec({
         val fixtures = listOf(USTAR_SMALL, PAX_SMALL, GNU_SMALL)
         withData(nameFn = { text -> text.take(PREFIX_LENGTH) }, ts = fixtures) { fixture ->
             val read = entries(archive(fixture))
-            read.map { (entry, _) -> entry.path.value } shouldBe listOf(HELLO_PATH, "dir/link")
-            val (file, content) = read.first()
+            read.map { [entry, _] -> entry.path.value } shouldBe listOf(HELLO_PATH, "dir/link")
+            val [file, content] = read.first()
             content shouldBe HELLO
             file.type shouldBe TarEntryType.File
             file.size shouldBe HELLO.length.toLong()
@@ -89,14 +88,14 @@ class TarReaderTest : FunSpec({
             val directory = read.first().first
             directory.type shouldBe TarEntryType.Directory
             directory.path shouldBe EntryPath.parse(DEEP)
-            val (file, content) = read.last()
+            val [file, content] = read.last()
             file.path.value shouldBe DEEP + "n".repeat(LONG_NAME_LENGTH) + ".txt"
             content shouldBe "long\n"
         }
     }
 
     test("the prefix field of ustar is joined to the name") {
-        val (entry, content) = entries(archive(USTAR_PREFIX)).single()
+        val [entry, content] = entries(archive(USTAR_PREFIX)).single()
         entry.path.value shouldBe "pre/" + "p".repeat(PREFIX_LENGTH) + "/" + "q".repeat(PREFIX_LENGTH) + ".txt"
         content shouldBe "prefix\n"
     }
@@ -108,7 +107,7 @@ class TarReaderTest : FunSpec({
     }
 
     test("base-256 numbers of GNU carry large ids and times before 1970") {
-        val (entry, content) = entries(archive(PYTHON_GNU_BASE256)).single()
+        val [entry, content] = entries(archive(PYTHON_GNU_BASE256)).single()
         entry.userId shouldBe BIG_USER
         entry.groupId shouldBe BIG_GROUP
         entry.modificationTime shouldBe Instant.fromEpochSeconds(-DAY)
@@ -118,13 +117,13 @@ class TarReaderTest : FunSpec({
 
     test("a global pax header applies to every following entry and the zero padding is accepted") {
         val read = entries(archive(PYTHON_PAX_GLOBAL))
-        read.map { (entry, _) -> entry.userName } shouldBe listOf(GLOBAL_OWNER, GLOBAL_OWNER)
-        read.map { (entry, _) -> entry.groupId } shouldBe listOf(GLOBAL_GROUP, GLOBAL_GROUP)
-        read.map { (_, content) -> content } shouldBe listOf("a\n", "b\n")
+        read.map { [entry, _] -> entry.userName } shouldBe listOf(GLOBAL_OWNER, GLOBAL_OWNER)
+        read.map { [entry, _] -> entry.groupId } shouldBe listOf(GLOBAL_GROUP, GLOBAL_GROUP)
+        read.map { [_, content] -> content } shouldBe listOf("a\n", "b\n")
     }
 
     test("pax records carry UTF-8 names and times with fractions") {
-        val (entry, content) = entries(archive(PYTHON_PAX_UTF8)).single()
+        val [entry, content] = entries(archive(PYTHON_PAX_UTF8)).single()
         entry.path.value shouldBe "grüße/ä.txt"
         entry.modificationTime shouldBe Instant.fromEpochSeconds(
             epochSeconds = PYTHON_TIME,
@@ -134,7 +133,7 @@ class TarReaderTest : FunSpec({
     }
 
     test("hard links, devices and FIFOs are read with their kind") {
-        val read = entries(archive(PYTHON_SPECIAL)).map { (entry, _) -> entry }
+        val read = entries(archive(PYTHON_SPECIAL)).map { [entry, _] -> entry }
         read.map { entry -> entry.type } shouldBe listOf(
             TarEntryType.File,
             TarEntryType.HardLink,
@@ -178,7 +177,7 @@ class TarReaderTest : FunSpec({
     }
 
     test("an input that reads nothing is refused") {
-        val reader = TarReader(ByteInput { _, _, _ -> 0 })
+        val reader = TarReader(input = { _, _, _ -> 0 })
         shouldThrow<IllegalStateException> { reader.next() }
         shouldThrow<IllegalStateException> { reader.next() }
     }

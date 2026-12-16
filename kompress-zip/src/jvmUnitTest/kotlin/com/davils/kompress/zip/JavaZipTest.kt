@@ -103,6 +103,17 @@ private fun expected(files: List<ByteArray>): Map<String, ByteString> {
     return contents
 }
 
+private fun manyEntries(): ByteArrayOutputStream {
+    val output = ByteArrayOutputStream()
+    ZipOutputStream(output).use { zip ->
+        repeat(MANY_ENTRIES) { index ->
+            zip.putNextEntry(JavaEntry("e$index"))
+            zip.closeEntry()
+        }
+    }
+    return output
+}
+
 class JavaZipTest : FunSpec({
     val contents = Arb.list(Arb.byteArray(length = Arb.int(0..LARGEST_CONTENT), content = Arb.byte()), 0..MOST_ENTRIES)
 
@@ -141,13 +152,7 @@ class JavaZipTest : FunSpec({
     }
 
     test("reads the ZIP64 end records java.util.zip writes for many entries") {
-        val output = ByteArrayOutputStream()
-        ZipOutputStream(output).use { zip ->
-            repeat(MANY_ENTRIES) { index ->
-                zip.putNextEntry(JavaEntry("e$index"))
-                zip.closeEntry()
-            }
-        }
+        val output = manyEntries()
         val limits = ZipLimits(maximumEntries = MANY_ENTRIES)
         val archive = ZipArchive.open(input = RandomAccessInput.of(ByteString(output.toByteArray())), limits = limits)
         archive.entries.size shouldBe MANY_ENTRIES

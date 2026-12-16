@@ -97,19 +97,19 @@ class TarWriterTest : FunSpec({
 
     test("the written archive reads back with the defaults") {
         val read = entries(pinnedArchive())
-        read.map { (entry, _) -> entry.type } shouldBe listOf(
+        read.map { [entry, _] -> entry.type } shouldBe listOf(
             TarEntryType.Directory,
             TarEntryType.File,
             TarEntryType.SymbolicLink,
             TarEntryType.HardLink,
             TarEntryType.File,
         )
-        val (file, content) = read[1]
+        val [file, content] = read[1]
         content shouldBe HELLO_TEXT
         file.mode shouldBe TarWriter.DEFAULT_FILE_MODE
         file.modificationTime shouldBe TarWriter.EPOCH
         file.userName shouldBe ""
-        val (directory, _, symbolicLink, hardLink) = read.map { (entry, _) -> entry }
+        val [directory, _, symbolicLink, hardLink] = read.map { [entry, _] -> entry }
         directory.mode shouldBe TarWriter.DEFAULT_DIRECTORY_MODE
         symbolicLink.linkTarget shouldBe EntryPath.parse(HELLO_PATH)
         hardLink.linkTarget shouldBe EntryPath.parse(HELLO_PATH)
@@ -146,7 +146,7 @@ class TarWriterTest : FunSpec({
             symbolicLink(path = EntryPath.parse("u"), target = EntryPath.parse("\u00e4"))
             hardLink(path = EntryPath.parse("hard"), target = target)
         }
-        entries(bytes).map { (entry, _) -> entry.linkTarget } shouldBe listOf(
+        entries(bytes).map { [entry, _] -> entry.linkTarget } shouldBe listOf(
             target,
             EntryPath.parse("a/b"),
             EntryPath.parse("a/b/"),

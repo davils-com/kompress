@@ -145,7 +145,7 @@ class BitStreamTest : FunSpec({
             writer.alignToByte()
             writer.writeAlignedBytes(source = counted.toByteArray(), offset = 1, length = 2)
             writer.bytesWritten shouldBe counted.size - 1L
-            buffer.readByteArray().toList() shouldBe listOf<Byte>(1, 2, counted[2])
+            buffer.readByteArray().toList() shouldBe listOf(1, 2, counted[2])
         }
 
         test("refuses more than 32 bits and aligned bytes off a byte boundary") {

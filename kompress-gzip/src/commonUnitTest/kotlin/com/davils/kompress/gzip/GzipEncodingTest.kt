@@ -49,7 +49,7 @@ private const val STORED_SHORT: String = "013900c6ff68656c6c6f2068656c6c6f206865
     "73212068656c6c6f20616761696e2c206b6f6d70726573732e"
 
 private val pins: List<Pair<Int, String>> = listOf(
-    0 to "1f8b08000000000004ff" + STORED_SHORT + TRAILER,
+    0 to "1f8b08000000000004ff$STORED_SHORT$TRAILER",
     1 to "1f8b08000000000004ff" + COMPRESSED_SHORT + "9289e989997908613d00" + TRAILER,
     6 to PLAIN_HEADER + COMPRESSED_SHORT + "c289e989997908613d00" + TRAILER,
     9 to "1f8b08000000000002ff" + COMPRESSED_SHORT + "c289e989997908613d00" + TRAILER,
@@ -67,7 +67,7 @@ private fun RawSink.writeBytes(bytes: ByteArray) {
 class GzipEncodingTest : FunSpec({
     test("every level writes the same bytes on every target, with a minimal header") {
         val input = ByteString(SHORT.encodeToByteArray())
-        for ((level, expected) in pins) {
+        for ([level, expected] in pins) {
             val compressed = Gzip(options = DeflateOptions(level)).compress(input)
             hexOf(compressed) shouldBe expected
             Gzip().decompress(compressed) shouldBe input

@@ -94,7 +94,7 @@ internal fun BitWriter.symbol(lengths: IntArray, symbol: Int) {
 
 internal fun lengthsOf(size: Int, vararg assigned: Pair<Int, Int>): IntArray {
     val lengths = IntArray(size)
-    assigned.forEach { (symbol, length) -> lengths[symbol] = length }
+    assigned.forEach { [symbol, length] -> lengths[symbol] = length }
     return lengths
 }
 

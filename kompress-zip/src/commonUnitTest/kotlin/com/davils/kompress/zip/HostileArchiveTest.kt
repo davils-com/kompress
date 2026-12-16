@@ -209,7 +209,7 @@ class HostileArchiveTest : FunSpec({
         shouldRefuse(bytes = single { localCompressedSize = compressedSize + 1 }, failure = CompressionFailure.Corrupt)
         shouldRefuse(bytes = single { localCrc = crc + 1 }, failure = CompressionFailure.Corrupt)
         shouldRefuse(
-            bytes = archive { entries.single().size = entries.single().size + 1 },
+            bytes = archive { entries.single().size += 1 },
             failure = CompressionFailure.Corrupt,
         )
         shouldRefuse(
@@ -411,7 +411,7 @@ class HostileArchiveTest : FunSpec({
 
     test("refuses or reads every corruption of the central directory, never anything else") {
         val bytes = base64(INFO_ZIP).toByteArray()
-        for (index in 0 until bytes.size) {
+        for (index in bytes.indices) {
             val corrupted = bytes.copyOf()
             corrupted[index] = (corrupted[index].toInt() xor BYTE_MASK).toByte()
             try {

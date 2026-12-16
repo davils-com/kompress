@@ -92,7 +92,7 @@ private val lengthRanges: List<Pair<IntRange, Int>> = listOf(
 )
 
 private val sequenceLengths: IntArray = IntArray(BYTE_MASK + 1) { lead ->
-    lengthRanges.firstOrNull { (range, _) -> lead in range }?.second ?: 0
+    lengthRanges.firstOrNull { [range, _] -> lead in range }?.second ?: 0
 }
 
 private fun codePointOf(bytes: ByteArray, index: Int, length: Int): Int {

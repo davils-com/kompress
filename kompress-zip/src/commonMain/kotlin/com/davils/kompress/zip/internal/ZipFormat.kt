@@ -34,7 +34,6 @@ internal const val ZIP64_LOCATOR_SIZE: Int = 20
 internal const val MAXIMUM_FIELD_BYTES: Int = 65_535
 internal const val SHORT_SENTINEL: Long = 0xFFFFL
 internal const val INT_SENTINEL: Long = 0xFFFFFFFFL
-internal const val SHORT_WIDTH: Int = 4
 internal const val ZIP64_WIDTH: Int = 8
 internal const val INT_WIDTH: Int = 4
 

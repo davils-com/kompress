@@ -41,14 +41,14 @@ class DeterminismTest : FunSpec({
 
     test("every window writes the same bytes on every platform") {
         val input = ByteString(text(PINNED_TEXT))
-        for ((bits, pin) in windowPins) {
+        for ([bits, pin] in windowPins) {
             Brotli(BrotliOptions(quality = PINNED_QUALITY, windowBits = bits)).compress(input) shouldBe base64(pin)
         }
     }
 
     test("binary input writes the same bytes on every platform") {
         val input = ByteString(binary(PINNED_BINARY))
-        for ((quality, pin) in binaryPins) {
+        for ([quality, pin] in binaryPins) {
             Brotli(BrotliOptions(quality = quality)).compress(input) shouldBe base64(pin)
         }
     }

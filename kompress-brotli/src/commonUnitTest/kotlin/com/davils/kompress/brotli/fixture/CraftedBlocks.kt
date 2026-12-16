@@ -129,7 +129,7 @@ internal object CraftedBlocks {
 
     fun words(entries: List<IntArray>): ByteString {
         val target = ByteArray(Transforms.MAXIMUM_LENGTH)
-        val outputs = entries.map { (length, index, transform) ->
+        val outputs = entries.map { [length, index, transform] ->
             Transforms.apply(
                 id = transform,
                 word = wordOffset(length = length, index = index),
@@ -144,8 +144,8 @@ internal object CraftedBlocks {
             distances = IntArray(DISTANCE_SYMBOLS) { symbol -> symbol },
         )
         var position = 0
-        for ((entry, output) in entries.zip(outputs)) {
-            val (length, index, transform) = entry
+        for ([entry, output] in entries.zip(outputs)) {
+            val [length, index, transform] = entry
             val wordId = (transform shl StaticDictionary.sizeBits(length)) or index
             builder.command(codes = codes, insert = 0, copy = length)
             val distance = minOf(a = position, b = WINDOW_16) + 1 + wordId
@@ -164,7 +164,7 @@ internal object CraftedBlocks {
     }
 
     private fun commandsOf(entries: List<IntArray>): IntArray {
-        val symbols = entries.map { (length) -> commandOf(insert = 0, copy = length) }
+        val symbols = entries.map { [length] -> commandOf(insert = 0, copy = length) }
         return symbols.distinct().toIntArray()
     }
 
