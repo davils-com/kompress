@@ -1,0 +1,122 @@
+public abstract interface class com/davils/kompress/zip/RandomAccessInput {
+	public static final field Companion Lcom/davils/kompress/zip/RandomAccessInput$Companion;
+	public abstract fun getSize ()J
+	public abstract fun read (J[BIILkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class com/davils/kompress/zip/RandomAccessInput$Companion {
+	public final fun of (Lkotlinx/io/bytestring/ByteString;)Lcom/davils/kompress/zip/RandomAccessInput;
+}
+
+public final class com/davils/kompress/zip/ZipArchive {
+	public static final field Companion Lcom/davils/kompress/zip/ZipArchive$Companion;
+	public final fun getComment ()Lkotlinx/io/bytestring/ByteString;
+	public final fun getEntries ()Ljava/util/List;
+	public final fun getLimits ()Lcom/davils/kompress/zip/ZipLimits;
+	public final fun read (Lcom/davils/kompress/zip/ZipEntry;Lcom/davils/kompress/core/ByteOutput;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun readBytes (Lcom/davils/kompress/zip/ZipEntry;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/kompress/zip/ZipArchive$Companion {
+	public final fun open (Lcom/davils/kompress/zip/RandomAccessInput;Lcom/davils/kompress/zip/ZipLimits;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun open$default (Lcom/davils/kompress/zip/ZipArchive$Companion;Lcom/davils/kompress/zip/RandomAccessInput;Lcom/davils/kompress/zip/ZipLimits;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+}
+
+public final class com/davils/kompress/zip/ZipEntry {
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCompressedSize ()J
+	public final fun getCrc32 ()J
+	public final fun getKind ()Lcom/davils/kompress/zip/ZipEntryKind;
+	public final fun getMethod ()Lcom/davils/kompress/zip/ZipMethod;
+	public final fun getMode ()Ljava/lang/Integer;
+	public final fun getModified ()Lcom/davils/kompress/zip/ZipTimestamp;
+	public final fun getPath ()Lcom/davils/kompress/core/EntryPath;
+	public final fun getSize ()J
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/kompress/zip/ZipEntryKind : java/lang/Enum {
+	public static final field Directory Lcom/davils/kompress/zip/ZipEntryKind;
+	public static final field File Lcom/davils/kompress/zip/ZipEntryKind;
+	public static final field Link Lcom/davils/kompress/zip/ZipEntryKind;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/davils/kompress/zip/ZipEntryKind;
+	public static fun values ()[Lcom/davils/kompress/zip/ZipEntryKind;
+}
+
+public final class com/davils/kompress/zip/ZipFilesKt {
+	public static final fun extractTo (Lcom/davils/kompress/zip/ZipArchive;Lcom/davils/katalog/files/DiskDirectory;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static final fun openZip (Lcom/davils/katalog/files/DiskFile;Lcom/davils/kompress/zip/ZipLimits;Lkotlin/jvm/functions/Function2;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun openZip$default (Lcom/davils/katalog/files/DiskFile;Lcom/davils/kompress/zip/ZipLimits;Lkotlin/jvm/functions/Function2;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public static final fun writeZip (Lcom/davils/katalog/files/DiskFile;Lcom/davils/kompress/zip/ZipTimestamp;Lcom/davils/kompress/deflate/DeflateOptions;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun writeZip$default (Lcom/davils/katalog/files/DiskFile;Lcom/davils/kompress/zip/ZipTimestamp;Lcom/davils/kompress/deflate/DeflateOptions;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+}
+
+public final class com/davils/kompress/zip/ZipLimits : com/davils/kore/core/validation/Validatable {
+	public static final field Companion Lcom/davils/kompress/zip/ZipLimits$Companion;
+	public static final field HARD_MAXIMUM_ENTRIES I
+	public static final field HARD_MAXIMUM_FIELD_BYTES I
+	public static final field HARD_MAXIMUM_TOTAL_BYTES J
+	public fun <init> ()V
+	public fun <init> (IIIIJLcom/davils/kompress/core/DecompressionLimits;)V
+	public synthetic fun <init> (IIIIJLcom/davils/kompress/core/DecompressionLimits;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getEntry ()Lcom/davils/kompress/core/DecompressionLimits;
+	public final fun getMaximumCommentBytes ()I
+	public final fun getMaximumEntries ()I
+	public final fun getMaximumExtraBytes ()I
+	public final fun getMaximumNameLength ()I
+	public final fun getMaximumTotalBytes ()J
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+	public fun validate (Lcom/davils/kore/core/validation/ValidationScope;)V
+}
+
+public final class com/davils/kompress/zip/ZipLimits$Companion {
+	public final fun getDefault ()Lcom/davils/kompress/zip/ZipLimits;
+}
+
+public final class com/davils/kompress/zip/ZipMethod : java/lang/Enum {
+	public static final field Deflated Lcom/davils/kompress/zip/ZipMethod;
+	public static final field Stored Lcom/davils/kompress/zip/ZipMethod;
+	public final fun getCode ()I
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/davils/kompress/zip/ZipMethod;
+	public static fun values ()[Lcom/davils/kompress/zip/ZipMethod;
+}
+
+public final class com/davils/kompress/zip/ZipTimestamp : com/davils/kore/core/validation/Validatable {
+	public static final field Companion Lcom/davils/kompress/zip/ZipTimestamp$Companion;
+	public static final field MAXIMUM_YEAR I
+	public static final field MINIMUM_YEAR I
+	public fun <init> (IIIIII)V
+	public synthetic fun <init> (IIIIIIILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDay ()I
+	public final fun getHour ()I
+	public final fun getMinute ()I
+	public final fun getMonth ()I
+	public final fun getSecond ()I
+	public final fun getYear ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+	public fun validate (Lcom/davils/kore/core/validation/ValidationScope;)V
+}
+
+public final class com/davils/kompress/zip/ZipTimestamp$Companion {
+	public final fun getDefault ()Lcom/davils/kompress/zip/ZipTimestamp;
+}
+
+public final class com/davils/kompress/zip/ZipWriter : java/lang/AutoCloseable {
+	public fun <init> (Lkotlinx/io/RawSink;Lcom/davils/kompress/zip/ZipTimestamp;Lcom/davils/kompress/deflate/DeflateOptions;)V
+	public synthetic fun <init> (Lkotlinx/io/RawSink;Lcom/davils/kompress/zip/ZipTimestamp;Lcom/davils/kompress/deflate/DeflateOptions;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun close ()V
+	public final fun directory (Ljava/lang/String;)V
+	public final fun file (Ljava/lang/String;)Lkotlinx/io/RawSink;
+	public final fun file (Ljava/lang/String;Lkotlinx/io/bytestring/ByteString;Lcom/davils/kompress/zip/ZipMethod;)V
+	public static synthetic fun file$default (Lcom/davils/kompress/zip/ZipWriter;Ljava/lang/String;Lkotlinx/io/bytestring/ByteString;Lcom/davils/kompress/zip/ZipMethod;ILjava/lang/Object;)V
+	public fun toString ()Ljava/lang/String;
+}
+

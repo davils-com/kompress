@@ -1,0 +1,169 @@
+// Klib ABI Dump
+// Targets: [linuxX64, macosArm64, mingwX64, wasmJs]
+// Alias: native => [linuxX64, macosArm64, mingwX64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <com.davils:kompress-zip>
+final enum class com.davils.kompress.zip/ZipEntryKind : kotlin/Enum<com.davils.kompress.zip/ZipEntryKind> { // com.davils.kompress.zip/ZipEntryKind|null[0]
+    enum entry Directory // com.davils.kompress.zip/ZipEntryKind.Directory|null[0]
+    enum entry File // com.davils.kompress.zip/ZipEntryKind.File|null[0]
+    enum entry Link // com.davils.kompress.zip/ZipEntryKind.Link|null[0]
+
+    final val entries // com.davils.kompress.zip/ZipEntryKind.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<com.davils.kompress.zip/ZipEntryKind> // com.davils.kompress.zip/ZipEntryKind.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): com.davils.kompress.zip/ZipEntryKind // com.davils.kompress.zip/ZipEntryKind.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<com.davils.kompress.zip/ZipEntryKind> // com.davils.kompress.zip/ZipEntryKind.values|values#static(){}[0]
+}
+
+final enum class com.davils.kompress.zip/ZipMethod : kotlin/Enum<com.davils.kompress.zip/ZipMethod> { // com.davils.kompress.zip/ZipMethod|null[0]
+    enum entry Deflated // com.davils.kompress.zip/ZipMethod.Deflated|null[0]
+    enum entry Stored // com.davils.kompress.zip/ZipMethod.Stored|null[0]
+
+    final val code // com.davils.kompress.zip/ZipMethod.code|{}code[0]
+        final fun <get-code>(): kotlin/Int // com.davils.kompress.zip/ZipMethod.code.<get-code>|<get-code>(){}[0]
+    final val entries // com.davils.kompress.zip/ZipMethod.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<com.davils.kompress.zip/ZipMethod> // com.davils.kompress.zip/ZipMethod.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): com.davils.kompress.zip/ZipMethod // com.davils.kompress.zip/ZipMethod.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<com.davils.kompress.zip/ZipMethod> // com.davils.kompress.zip/ZipMethod.values|values#static(){}[0]
+}
+
+abstract interface com.davils.kompress.zip/RandomAccessInput { // com.davils.kompress.zip/RandomAccessInput|null[0]
+    abstract val size // com.davils.kompress.zip/RandomAccessInput.size|{}size[0]
+        abstract fun <get-size>(): kotlin/Long // com.davils.kompress.zip/RandomAccessInput.size.<get-size>|<get-size>(){}[0]
+
+    abstract suspend fun read(kotlin/Long, kotlin/ByteArray, kotlin/Int, kotlin/Int): kotlin/Int // com.davils.kompress.zip/RandomAccessInput.read|read(kotlin.Long;kotlin.ByteArray;kotlin.Int;kotlin.Int){}[0]
+
+    final object Companion { // com.davils.kompress.zip/RandomAccessInput.Companion|null[0]
+        final fun of(kotlinx.io.bytestring/ByteString): com.davils.kompress.zip/RandomAccessInput // com.davils.kompress.zip/RandomAccessInput.Companion.of|of(kotlinx.io.bytestring.ByteString){}[0]
+    }
+}
+
+final class com.davils.kompress.zip/ZipArchive { // com.davils.kompress.zip/ZipArchive|null[0]
+    final val comment // com.davils.kompress.zip/ZipArchive.comment|{}comment[0]
+        final fun <get-comment>(): kotlinx.io.bytestring/ByteString // com.davils.kompress.zip/ZipArchive.comment.<get-comment>|<get-comment>(){}[0]
+    final val entries // com.davils.kompress.zip/ZipArchive.entries|{}entries[0]
+        final fun <get-entries>(): kotlin.collections/List<com.davils.kompress.zip/ZipEntry> // com.davils.kompress.zip/ZipArchive.entries.<get-entries>|<get-entries>(){}[0]
+    final val limits // com.davils.kompress.zip/ZipArchive.limits|{}limits[0]
+        final fun <get-limits>(): com.davils.kompress.zip/ZipLimits // com.davils.kompress.zip/ZipArchive.limits.<get-limits>|<get-limits>(){}[0]
+
+    final fun toString(): kotlin/String // com.davils.kompress.zip/ZipArchive.toString|toString(){}[0]
+    final suspend fun read(com.davils.kompress.zip/ZipEntry, com.davils.kompress.core/ByteOutput) // com.davils.kompress.zip/ZipArchive.read|read(com.davils.kompress.zip.ZipEntry;com.davils.kompress.core.ByteOutput){}[0]
+    final suspend fun readBytes(com.davils.kompress.zip/ZipEntry): kotlinx.io.bytestring/ByteString // com.davils.kompress.zip/ZipArchive.readBytes|readBytes(com.davils.kompress.zip.ZipEntry){}[0]
+
+    final object Companion { // com.davils.kompress.zip/ZipArchive.Companion|null[0]
+        final suspend fun open(com.davils.kompress.zip/RandomAccessInput, com.davils.kompress.zip/ZipLimits = ...): com.davils.kompress.zip/ZipArchive // com.davils.kompress.zip/ZipArchive.Companion.open|open(com.davils.kompress.zip.RandomAccessInput;com.davils.kompress.zip.ZipLimits){}[0]
+    }
+}
+
+final class com.davils.kompress.zip/ZipEntry { // com.davils.kompress.zip/ZipEntry|null[0]
+    final val compressedSize // com.davils.kompress.zip/ZipEntry.compressedSize|{}compressedSize[0]
+        final fun <get-compressedSize>(): kotlin/Long // com.davils.kompress.zip/ZipEntry.compressedSize.<get-compressedSize>|<get-compressedSize>(){}[0]
+    final val crc32 // com.davils.kompress.zip/ZipEntry.crc32|{}crc32[0]
+        final fun <get-crc32>(): kotlin/Long // com.davils.kompress.zip/ZipEntry.crc32.<get-crc32>|<get-crc32>(){}[0]
+    final val kind // com.davils.kompress.zip/ZipEntry.kind|{}kind[0]
+        final fun <get-kind>(): com.davils.kompress.zip/ZipEntryKind // com.davils.kompress.zip/ZipEntry.kind.<get-kind>|<get-kind>(){}[0]
+    final val method // com.davils.kompress.zip/ZipEntry.method|{}method[0]
+        final fun <get-method>(): com.davils.kompress.zip/ZipMethod // com.davils.kompress.zip/ZipEntry.method.<get-method>|<get-method>(){}[0]
+    final val mode // com.davils.kompress.zip/ZipEntry.mode|{}mode[0]
+        final fun <get-mode>(): kotlin/Int? // com.davils.kompress.zip/ZipEntry.mode.<get-mode>|<get-mode>(){}[0]
+    final val modified // com.davils.kompress.zip/ZipEntry.modified|{}modified[0]
+        final fun <get-modified>(): com.davils.kompress.zip/ZipTimestamp? // com.davils.kompress.zip/ZipEntry.modified.<get-modified>|<get-modified>(){}[0]
+    final val path // com.davils.kompress.zip/ZipEntry.path|{}path[0]
+        final fun <get-path>(): com.davils.kompress.core/EntryPath // com.davils.kompress.zip/ZipEntry.path.<get-path>|<get-path>(){}[0]
+    final val size // com.davils.kompress.zip/ZipEntry.size|{}size[0]
+        final fun <get-size>(): kotlin/Long // com.davils.kompress.zip/ZipEntry.size.<get-size>|<get-size>(){}[0]
+
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.davils.kompress.zip/ZipEntry.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.davils.kompress.zip/ZipEntry.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // com.davils.kompress.zip/ZipEntry.toString|toString(){}[0]
+}
+
+final class com.davils.kompress.zip/ZipLimits : com.davils.kore.core.validation/Validatable { // com.davils.kompress.zip/ZipLimits|null[0]
+    constructor <init>(kotlin/Int = ..., kotlin/Int = ..., kotlin/Int = ..., kotlin/Int = ..., kotlin/Long = ..., com.davils.kompress.core/DecompressionLimits = ...) // com.davils.kompress.zip/ZipLimits.<init>|<init>(kotlin.Int;kotlin.Int;kotlin.Int;kotlin.Int;kotlin.Long;com.davils.kompress.core.DecompressionLimits){}[0]
+
+    final val entry // com.davils.kompress.zip/ZipLimits.entry|{}entry[0]
+        final fun <get-entry>(): com.davils.kompress.core/DecompressionLimits // com.davils.kompress.zip/ZipLimits.entry.<get-entry>|<get-entry>(){}[0]
+    final val maximumCommentBytes // com.davils.kompress.zip/ZipLimits.maximumCommentBytes|{}maximumCommentBytes[0]
+        final fun <get-maximumCommentBytes>(): kotlin/Int // com.davils.kompress.zip/ZipLimits.maximumCommentBytes.<get-maximumCommentBytes>|<get-maximumCommentBytes>(){}[0]
+    final val maximumEntries // com.davils.kompress.zip/ZipLimits.maximumEntries|{}maximumEntries[0]
+        final fun <get-maximumEntries>(): kotlin/Int // com.davils.kompress.zip/ZipLimits.maximumEntries.<get-maximumEntries>|<get-maximumEntries>(){}[0]
+    final val maximumExtraBytes // com.davils.kompress.zip/ZipLimits.maximumExtraBytes|{}maximumExtraBytes[0]
+        final fun <get-maximumExtraBytes>(): kotlin/Int // com.davils.kompress.zip/ZipLimits.maximumExtraBytes.<get-maximumExtraBytes>|<get-maximumExtraBytes>(){}[0]
+    final val maximumNameLength // com.davils.kompress.zip/ZipLimits.maximumNameLength|{}maximumNameLength[0]
+        final fun <get-maximumNameLength>(): kotlin/Int // com.davils.kompress.zip/ZipLimits.maximumNameLength.<get-maximumNameLength>|<get-maximumNameLength>(){}[0]
+    final val maximumTotalBytes // com.davils.kompress.zip/ZipLimits.maximumTotalBytes|{}maximumTotalBytes[0]
+        final fun <get-maximumTotalBytes>(): kotlin/Long // com.davils.kompress.zip/ZipLimits.maximumTotalBytes.<get-maximumTotalBytes>|<get-maximumTotalBytes>(){}[0]
+
+    final fun (com.davils.kore.core.validation/ValidationScope).validate() // com.davils.kompress.zip/ZipLimits.validate|validate@com.davils.kore.core.validation.ValidationScope(){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.davils.kompress.zip/ZipLimits.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.davils.kompress.zip/ZipLimits.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // com.davils.kompress.zip/ZipLimits.toString|toString(){}[0]
+
+    final object Companion { // com.davils.kompress.zip/ZipLimits.Companion|null[0]
+        final const val HARD_MAXIMUM_ENTRIES // com.davils.kompress.zip/ZipLimits.Companion.HARD_MAXIMUM_ENTRIES|{}HARD_MAXIMUM_ENTRIES[0]
+            final fun <get-HARD_MAXIMUM_ENTRIES>(): kotlin/Int // com.davils.kompress.zip/ZipLimits.Companion.HARD_MAXIMUM_ENTRIES.<get-HARD_MAXIMUM_ENTRIES>|<get-HARD_MAXIMUM_ENTRIES>(){}[0]
+        final const val HARD_MAXIMUM_FIELD_BYTES // com.davils.kompress.zip/ZipLimits.Companion.HARD_MAXIMUM_FIELD_BYTES|{}HARD_MAXIMUM_FIELD_BYTES[0]
+            final fun <get-HARD_MAXIMUM_FIELD_BYTES>(): kotlin/Int // com.davils.kompress.zip/ZipLimits.Companion.HARD_MAXIMUM_FIELD_BYTES.<get-HARD_MAXIMUM_FIELD_BYTES>|<get-HARD_MAXIMUM_FIELD_BYTES>(){}[0]
+        final const val HARD_MAXIMUM_TOTAL_BYTES // com.davils.kompress.zip/ZipLimits.Companion.HARD_MAXIMUM_TOTAL_BYTES|{}HARD_MAXIMUM_TOTAL_BYTES[0]
+            final fun <get-HARD_MAXIMUM_TOTAL_BYTES>(): kotlin/Long // com.davils.kompress.zip/ZipLimits.Companion.HARD_MAXIMUM_TOTAL_BYTES.<get-HARD_MAXIMUM_TOTAL_BYTES>|<get-HARD_MAXIMUM_TOTAL_BYTES>(){}[0]
+
+        final val Default // com.davils.kompress.zip/ZipLimits.Companion.Default|{}Default[0]
+            final fun <get-Default>(): com.davils.kompress.zip/ZipLimits // com.davils.kompress.zip/ZipLimits.Companion.Default.<get-Default>|<get-Default>(){}[0]
+    }
+}
+
+final class com.davils.kompress.zip/ZipTimestamp : com.davils.kore.core.validation/Validatable { // com.davils.kompress.zip/ZipTimestamp|null[0]
+    constructor <init>(kotlin/Int, kotlin/Int, kotlin/Int, kotlin/Int = ..., kotlin/Int = ..., kotlin/Int = ...) // com.davils.kompress.zip/ZipTimestamp.<init>|<init>(kotlin.Int;kotlin.Int;kotlin.Int;kotlin.Int;kotlin.Int;kotlin.Int){}[0]
+
+    final val day // com.davils.kompress.zip/ZipTimestamp.day|{}day[0]
+        final fun <get-day>(): kotlin/Int // com.davils.kompress.zip/ZipTimestamp.day.<get-day>|<get-day>(){}[0]
+    final val hour // com.davils.kompress.zip/ZipTimestamp.hour|{}hour[0]
+        final fun <get-hour>(): kotlin/Int // com.davils.kompress.zip/ZipTimestamp.hour.<get-hour>|<get-hour>(){}[0]
+    final val minute // com.davils.kompress.zip/ZipTimestamp.minute|{}minute[0]
+        final fun <get-minute>(): kotlin/Int // com.davils.kompress.zip/ZipTimestamp.minute.<get-minute>|<get-minute>(){}[0]
+    final val month // com.davils.kompress.zip/ZipTimestamp.month|{}month[0]
+        final fun <get-month>(): kotlin/Int // com.davils.kompress.zip/ZipTimestamp.month.<get-month>|<get-month>(){}[0]
+    final val second // com.davils.kompress.zip/ZipTimestamp.second|{}second[0]
+        final fun <get-second>(): kotlin/Int // com.davils.kompress.zip/ZipTimestamp.second.<get-second>|<get-second>(){}[0]
+    final val year // com.davils.kompress.zip/ZipTimestamp.year|{}year[0]
+        final fun <get-year>(): kotlin/Int // com.davils.kompress.zip/ZipTimestamp.year.<get-year>|<get-year>(){}[0]
+
+    final fun (com.davils.kore.core.validation/ValidationScope).validate() // com.davils.kompress.zip/ZipTimestamp.validate|validate@com.davils.kore.core.validation.ValidationScope(){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.davils.kompress.zip/ZipTimestamp.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.davils.kompress.zip/ZipTimestamp.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // com.davils.kompress.zip/ZipTimestamp.toString|toString(){}[0]
+
+    final object Companion { // com.davils.kompress.zip/ZipTimestamp.Companion|null[0]
+        final const val MAXIMUM_YEAR // com.davils.kompress.zip/ZipTimestamp.Companion.MAXIMUM_YEAR|{}MAXIMUM_YEAR[0]
+            final fun <get-MAXIMUM_YEAR>(): kotlin/Int // com.davils.kompress.zip/ZipTimestamp.Companion.MAXIMUM_YEAR.<get-MAXIMUM_YEAR>|<get-MAXIMUM_YEAR>(){}[0]
+        final const val MINIMUM_YEAR // com.davils.kompress.zip/ZipTimestamp.Companion.MINIMUM_YEAR|{}MINIMUM_YEAR[0]
+            final fun <get-MINIMUM_YEAR>(): kotlin/Int // com.davils.kompress.zip/ZipTimestamp.Companion.MINIMUM_YEAR.<get-MINIMUM_YEAR>|<get-MINIMUM_YEAR>(){}[0]
+
+        final val Default // com.davils.kompress.zip/ZipTimestamp.Companion.Default|{}Default[0]
+            final fun <get-Default>(): com.davils.kompress.zip/ZipTimestamp // com.davils.kompress.zip/ZipTimestamp.Companion.Default.<get-Default>|<get-Default>(){}[0]
+    }
+}
+
+final class com.davils.kompress.zip/ZipWriter : kotlin/AutoCloseable { // com.davils.kompress.zip/ZipWriter|null[0]
+    constructor <init>(kotlinx.io/RawSink, com.davils.kompress.zip/ZipTimestamp = ..., com.davils.kompress.deflate/DeflateOptions = ...) // com.davils.kompress.zip/ZipWriter.<init>|<init>(kotlinx.io.RawSink;com.davils.kompress.zip.ZipTimestamp;com.davils.kompress.deflate.DeflateOptions){}[0]
+
+    final fun close() // com.davils.kompress.zip/ZipWriter.close|close(){}[0]
+    final fun directory(kotlin/String) // com.davils.kompress.zip/ZipWriter.directory|directory(kotlin.String){}[0]
+    final fun file(kotlin/String): kotlinx.io/RawSink // com.davils.kompress.zip/ZipWriter.file|file(kotlin.String){}[0]
+    final fun file(kotlin/String, kotlinx.io.bytestring/ByteString, com.davils.kompress.zip/ZipMethod = ...) // com.davils.kompress.zip/ZipWriter.file|file(kotlin.String;kotlinx.io.bytestring.ByteString;com.davils.kompress.zip.ZipMethod){}[0]
+    final fun toString(): kotlin/String // com.davils.kompress.zip/ZipWriter.toString|toString(){}[0]
+}
+
+// Targets: [native]
+final suspend fun (com.davils.katalog.files/DiskFile).com.davils.kompress.zip/writeZip(com.davils.kompress.zip/ZipTimestamp = ..., com.davils.kompress.deflate/DeflateOptions = ..., kotlin/Function1<com.davils.katalog.files/WriteOptions, kotlin/Unit> = ..., kotlin/Function1<com.davils.kompress.zip/ZipWriter, kotlin/Unit>) // com.davils.kompress.zip/writeZip|writeZip@com.davils.katalog.files.DiskFile(com.davils.kompress.zip.ZipTimestamp;com.davils.kompress.deflate.DeflateOptions;kotlin.Function1<com.davils.katalog.files.WriteOptions,kotlin.Unit>;kotlin.Function1<com.davils.kompress.zip.ZipWriter,kotlin.Unit>){}[0]
+
+// Targets: [native]
+final suspend fun (com.davils.kompress.zip/ZipArchive).com.davils.kompress.zip/extractTo(com.davils.katalog.files/DiskDirectory) // com.davils.kompress.zip/extractTo|extractTo@com.davils.kompress.zip.ZipArchive(com.davils.katalog.files.DiskDirectory){}[0]
+
+// Targets: [native]
+final suspend fun <#A: kotlin/Any?> (com.davils.katalog.files/DiskFile).com.davils.kompress.zip/openZip(com.davils.kompress.zip/ZipLimits = ..., kotlin.coroutines/SuspendFunction1<com.davils.kompress.zip/ZipArchive, #A>): #A // com.davils.kompress.zip/openZip|openZip@com.davils.katalog.files.DiskFile(com.davils.kompress.zip.ZipLimits;kotlin.coroutines.SuspendFunction1<com.davils.kompress.zip.ZipArchive,0:0>){0§<kotlin.Any?>}[0]
