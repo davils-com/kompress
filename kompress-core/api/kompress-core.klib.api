@@ -1,0 +1,206 @@
+// Klib ABI Dump
+// Targets: [linuxX64, macosArm64, mingwX64, wasmJs]
+// Alias: native => [linuxX64, macosArm64, mingwX64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <com.davils:kompress-core>
+final enum class com.davils.kompress.core/CompressionFailure : kotlin/Enum<com.davils.kompress.core/CompressionFailure> { // com.davils.kompress.core/CompressionFailure|null[0]
+    enum entry ChecksumMismatch // com.davils.kompress.core/CompressionFailure.ChecksumMismatch|null[0]
+    enum entry Corrupt // com.davils.kompress.core/CompressionFailure.Corrupt|null[0]
+    enum entry LimitExceeded // com.davils.kompress.core/CompressionFailure.LimitExceeded|null[0]
+    enum entry TrailingData // com.davils.kompress.core/CompressionFailure.TrailingData|null[0]
+    enum entry Truncated // com.davils.kompress.core/CompressionFailure.Truncated|null[0]
+    enum entry UnsafeEntry // com.davils.kompress.core/CompressionFailure.UnsafeEntry|null[0]
+    enum entry Unsupported // com.davils.kompress.core/CompressionFailure.Unsupported|null[0]
+
+    final val entries // com.davils.kompress.core/CompressionFailure.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<com.davils.kompress.core/CompressionFailure> // com.davils.kompress.core/CompressionFailure.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): com.davils.kompress.core/CompressionFailure // com.davils.kompress.core/CompressionFailure.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<com.davils.kompress.core/CompressionFailure> // com.davils.kompress.core/CompressionFailure.values|values#static(){}[0]
+}
+
+abstract fun interface com.davils.kompress.core/ByteInput { // com.davils.kompress.core/ByteInput|null[0]
+    abstract suspend fun read(kotlin/ByteArray, kotlin/Int, kotlin/Int): kotlin/Int // com.davils.kompress.core/ByteInput.read|read(kotlin.ByteArray;kotlin.Int;kotlin.Int){}[0]
+}
+
+abstract fun interface com.davils.kompress.core/ByteOutput { // com.davils.kompress.core/ByteOutput|null[0]
+    abstract suspend fun write(kotlin/ByteArray, kotlin/Int, kotlin/Int) // com.davils.kompress.core/ByteOutput.write|write(kotlin.ByteArray;kotlin.Int;kotlin.Int){}[0]
+}
+
+abstract interface com.davils.kompress.core/Compression { // com.davils.kompress.core/Compression|null[0]
+    abstract fun compressing(kotlinx.io/RawSink): kotlinx.io/RawSink // com.davils.kompress.core/Compression.compressing|compressing(kotlinx.io.RawSink){}[0]
+    abstract fun decompressing(kotlinx.io/RawSource): kotlinx.io/RawSource // com.davils.kompress.core/Compression.decompressing|decompressing(kotlinx.io.RawSource){}[0]
+}
+
+final class com.davils.kompress.core.checksum/Adler32 { // com.davils.kompress.core.checksum/Adler32|null[0]
+    constructor <init>() // com.davils.kompress.core.checksum/Adler32.<init>|<init>(){}[0]
+
+    final val value // com.davils.kompress.core.checksum/Adler32.value|{}value[0]
+        final fun <get-value>(): kotlin/Long // com.davils.kompress.core.checksum/Adler32.value.<get-value>|<get-value>(){}[0]
+
+    final fun reset() // com.davils.kompress.core.checksum/Adler32.reset|reset(){}[0]
+    final fun toString(): kotlin/String // com.davils.kompress.core.checksum/Adler32.toString|toString(){}[0]
+    final fun update(kotlin/ByteArray, kotlin/Int = ..., kotlin/Int = ...) // com.davils.kompress.core.checksum/Adler32.update|update(kotlin.ByteArray;kotlin.Int;kotlin.Int){}[0]
+    final fun update(kotlin/Int) // com.davils.kompress.core.checksum/Adler32.update|update(kotlin.Int){}[0]
+}
+
+final class com.davils.kompress.core.checksum/Crc32 { // com.davils.kompress.core.checksum/Crc32|null[0]
+    constructor <init>() // com.davils.kompress.core.checksum/Crc32.<init>|<init>(){}[0]
+
+    final val value // com.davils.kompress.core.checksum/Crc32.value|{}value[0]
+        final fun <get-value>(): kotlin/Long // com.davils.kompress.core.checksum/Crc32.value.<get-value>|<get-value>(){}[0]
+
+    final fun reset() // com.davils.kompress.core.checksum/Crc32.reset|reset(){}[0]
+    final fun toString(): kotlin/String // com.davils.kompress.core.checksum/Crc32.toString|toString(){}[0]
+    final fun update(kotlin/ByteArray, kotlin/Int = ..., kotlin/Int = ...) // com.davils.kompress.core.checksum/Crc32.update|update(kotlin.ByteArray;kotlin.Int;kotlin.Int){}[0]
+    final fun update(kotlin/Int) // com.davils.kompress.core.checksum/Crc32.update|update(kotlin.Int){}[0]
+}
+
+final class com.davils.kompress.core.codec/BitReader { // com.davils.kompress.core.codec/BitReader|null[0]
+    constructor <init>(kotlinx.io/Source) // com.davils.kompress.core.codec/BitReader.<init>|<init>(kotlinx.io.Source){}[0]
+
+    final val bitsAvailable // com.davils.kompress.core.codec/BitReader.bitsAvailable|{}bitsAvailable[0]
+        final fun <get-bitsAvailable>(): kotlin/Int // com.davils.kompress.core.codec/BitReader.bitsAvailable.<get-bitsAvailable>|<get-bitsAvailable>(){}[0]
+
+    final var bytesRead // com.davils.kompress.core.codec/BitReader.bytesRead|{}bytesRead[0]
+        final fun <get-bytesRead>(): kotlin/Long // com.davils.kompress.core.codec/BitReader.bytesRead.<get-bytesRead>|<get-bytesRead>(){}[0]
+
+    final fun alignToByte(): kotlin/Int // com.davils.kompress.core.codec/BitReader.alignToByte|alignToByte(){}[0]
+    final fun isExhausted(): kotlin/Boolean // com.davils.kompress.core.codec/BitReader.isExhausted|isExhausted(){}[0]
+    final fun peek(kotlin/Int): kotlin/Int // com.davils.kompress.core.codec/BitReader.peek|peek(kotlin.Int){}[0]
+    final fun read(kotlin/Int): kotlin/Int // com.davils.kompress.core.codec/BitReader.read|read(kotlin.Int){}[0]
+    final fun readAlignedBytes(kotlin/ByteArray, kotlin/Int, kotlin/Int) // com.davils.kompress.core.codec/BitReader.readAlignedBytes|readAlignedBytes(kotlin.ByteArray;kotlin.Int;kotlin.Int){}[0]
+    final fun readBit(): kotlin/Boolean // com.davils.kompress.core.codec/BitReader.readBit|readBit(){}[0]
+    final fun skip(kotlin/Int) // com.davils.kompress.core.codec/BitReader.skip|skip(kotlin.Int){}[0]
+    final fun takeUnreadBytes(): kotlin/ByteArray // com.davils.kompress.core.codec/BitReader.takeUnreadBytes|takeUnreadBytes(){}[0]
+}
+
+final class com.davils.kompress.core.codec/BitWriter { // com.davils.kompress.core.codec/BitWriter|null[0]
+    constructor <init>(kotlinx.io/Sink) // com.davils.kompress.core.codec/BitWriter.<init>|<init>(kotlinx.io.Sink){}[0]
+
+    final val pendingBits // com.davils.kompress.core.codec/BitWriter.pendingBits|{}pendingBits[0]
+        final fun <get-pendingBits>(): kotlin/Int // com.davils.kompress.core.codec/BitWriter.pendingBits.<get-pendingBits>|<get-pendingBits>(){}[0]
+
+    final var bytesWritten // com.davils.kompress.core.codec/BitWriter.bytesWritten|{}bytesWritten[0]
+        final fun <get-bytesWritten>(): kotlin/Long // com.davils.kompress.core.codec/BitWriter.bytesWritten.<get-bytesWritten>|<get-bytesWritten>(){}[0]
+
+    final fun alignToByte() // com.davils.kompress.core.codec/BitWriter.alignToByte|alignToByte(){}[0]
+    final fun write(kotlin/Int, kotlin/Int) // com.davils.kompress.core.codec/BitWriter.write|write(kotlin.Int;kotlin.Int){}[0]
+    final fun writeAlignedBytes(kotlin/ByteArray, kotlin/Int, kotlin/Int) // com.davils.kompress.core.codec/BitWriter.writeAlignedBytes|writeAlignedBytes(kotlin.ByteArray;kotlin.Int;kotlin.Int){}[0]
+}
+
+final class com.davils.kompress.core.codec/PrefixDecoder { // com.davils.kompress.core.codec/PrefixDecoder|null[0]
+    final fun decode(com.davils.kompress.core.codec/BitReader): kotlin/Int // com.davils.kompress.core.codec/PrefixDecoder.decode|decode(com.davils.kompress.core.codec.BitReader){}[0]
+
+    final object Companion { // com.davils.kompress.core.codec/PrefixDecoder.Companion|null[0]
+        final fun of(kotlin/IntArray, kotlin/Boolean = ...): com.davils.kompress.core.codec/PrefixDecoder // com.davils.kompress.core.codec/PrefixDecoder.Companion.of|of(kotlin.IntArray;kotlin.Boolean){}[0]
+        final fun single(kotlin/Int): com.davils.kompress.core.codec/PrefixDecoder // com.davils.kompress.core.codec/PrefixDecoder.Companion.single|single(kotlin.Int){}[0]
+    }
+}
+
+final class com.davils.kompress.core.codec/RefillingSource : kotlinx.io/RawSource { // com.davils.kompress.core.codec/RefillingSource|null[0]
+    constructor <init>(com.davils.kompress.core/ByteInput, kotlin/Int = ...) // com.davils.kompress.core.codec/RefillingSource.<init>|<init>(com.davils.kompress.core.ByteInput;kotlin.Int){}[0]
+
+    final fun close() // com.davils.kompress.core.codec/RefillingSource.close|close(){}[0]
+    final fun readAtMostTo(kotlinx.io/Buffer, kotlin/Long): kotlin/Long // com.davils.kompress.core.codec/RefillingSource.readAtMostTo|readAtMostTo(kotlinx.io.Buffer;kotlin.Long){}[0]
+    final suspend fun topUp() // com.davils.kompress.core.codec/RefillingSource.topUp|topUp(){}[0]
+}
+
+final class com.davils.kompress.core/CompressionException : kotlinx.io/IOException { // com.davils.kompress.core/CompressionException|null[0]
+    constructor <init>(com.davils.kompress.core/CompressionFailure, kotlin/String) // com.davils.kompress.core/CompressionException.<init>|<init>(com.davils.kompress.core.CompressionFailure;kotlin.String){}[0]
+
+    final val failure // com.davils.kompress.core/CompressionException.failure|{}failure[0]
+        final fun <get-failure>(): com.davils.kompress.core/CompressionFailure // com.davils.kompress.core/CompressionException.failure.<get-failure>|<get-failure>(){}[0]
+}
+
+final class com.davils.kompress.core/DecompressionLimits : com.davils.kore.core.validation/Validatable { // com.davils.kompress.core/DecompressionLimits|null[0]
+    constructor <init>(kotlin/Long = ..., kotlin/Int = ..., kotlin/Int = ..., kotlin/Int = ..., kotlin/Int = ...) // com.davils.kompress.core/DecompressionLimits.<init>|<init>(kotlin.Long;kotlin.Int;kotlin.Int;kotlin.Int;kotlin.Int){}[0]
+
+    final val maximumMembers // com.davils.kompress.core/DecompressionLimits.maximumMembers|{}maximumMembers[0]
+        final fun <get-maximumMembers>(): kotlin/Int // com.davils.kompress.core/DecompressionLimits.maximumMembers.<get-maximumMembers>|<get-maximumMembers>(){}[0]
+    final val maximumMetadataBytes // com.davils.kompress.core/DecompressionLimits.maximumMetadataBytes|{}maximumMetadataBytes[0]
+        final fun <get-maximumMetadataBytes>(): kotlin/Int // com.davils.kompress.core/DecompressionLimits.maximumMetadataBytes.<get-maximumMetadataBytes>|<get-maximumMetadataBytes>(){}[0]
+    final val maximumOutputBytes // com.davils.kompress.core/DecompressionLimits.maximumOutputBytes|{}maximumOutputBytes[0]
+        final fun <get-maximumOutputBytes>(): kotlin/Long // com.davils.kompress.core/DecompressionLimits.maximumOutputBytes.<get-maximumOutputBytes>|<get-maximumOutputBytes>(){}[0]
+    final val maximumRatio // com.davils.kompress.core/DecompressionLimits.maximumRatio|{}maximumRatio[0]
+        final fun <get-maximumRatio>(): kotlin/Int // com.davils.kompress.core/DecompressionLimits.maximumRatio.<get-maximumRatio>|<get-maximumRatio>(){}[0]
+    final val maximumWindowBytes // com.davils.kompress.core/DecompressionLimits.maximumWindowBytes|{}maximumWindowBytes[0]
+        final fun <get-maximumWindowBytes>(): kotlin/Int // com.davils.kompress.core/DecompressionLimits.maximumWindowBytes.<get-maximumWindowBytes>|<get-maximumWindowBytes>(){}[0]
+
+    final fun (com.davils.kore.core.validation/ValidationScope).validate() // com.davils.kompress.core/DecompressionLimits.validate|validate@com.davils.kore.core.validation.ValidationScope(){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.davils.kompress.core/DecompressionLimits.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.davils.kompress.core/DecompressionLimits.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // com.davils.kompress.core/DecompressionLimits.toString|toString(){}[0]
+
+    final object Companion { // com.davils.kompress.core/DecompressionLimits.Companion|null[0]
+        final const val HARD_MAXIMUM_MEMBERS // com.davils.kompress.core/DecompressionLimits.Companion.HARD_MAXIMUM_MEMBERS|{}HARD_MAXIMUM_MEMBERS[0]
+            final fun <get-HARD_MAXIMUM_MEMBERS>(): kotlin/Int // com.davils.kompress.core/DecompressionLimits.Companion.HARD_MAXIMUM_MEMBERS.<get-HARD_MAXIMUM_MEMBERS>|<get-HARD_MAXIMUM_MEMBERS>(){}[0]
+        final const val HARD_MAXIMUM_METADATA_BYTES // com.davils.kompress.core/DecompressionLimits.Companion.HARD_MAXIMUM_METADATA_BYTES|{}HARD_MAXIMUM_METADATA_BYTES[0]
+            final fun <get-HARD_MAXIMUM_METADATA_BYTES>(): kotlin/Int // com.davils.kompress.core/DecompressionLimits.Companion.HARD_MAXIMUM_METADATA_BYTES.<get-HARD_MAXIMUM_METADATA_BYTES>|<get-HARD_MAXIMUM_METADATA_BYTES>(){}[0]
+        final const val HARD_MAXIMUM_OUTPUT_BYTES // com.davils.kompress.core/DecompressionLimits.Companion.HARD_MAXIMUM_OUTPUT_BYTES|{}HARD_MAXIMUM_OUTPUT_BYTES[0]
+            final fun <get-HARD_MAXIMUM_OUTPUT_BYTES>(): kotlin/Long // com.davils.kompress.core/DecompressionLimits.Companion.HARD_MAXIMUM_OUTPUT_BYTES.<get-HARD_MAXIMUM_OUTPUT_BYTES>|<get-HARD_MAXIMUM_OUTPUT_BYTES>(){}[0]
+        final const val HARD_MAXIMUM_RATIO // com.davils.kompress.core/DecompressionLimits.Companion.HARD_MAXIMUM_RATIO|{}HARD_MAXIMUM_RATIO[0]
+            final fun <get-HARD_MAXIMUM_RATIO>(): kotlin/Int // com.davils.kompress.core/DecompressionLimits.Companion.HARD_MAXIMUM_RATIO.<get-HARD_MAXIMUM_RATIO>|<get-HARD_MAXIMUM_RATIO>(){}[0]
+        final const val HARD_MAXIMUM_WINDOW_BYTES // com.davils.kompress.core/DecompressionLimits.Companion.HARD_MAXIMUM_WINDOW_BYTES|{}HARD_MAXIMUM_WINDOW_BYTES[0]
+            final fun <get-HARD_MAXIMUM_WINDOW_BYTES>(): kotlin/Int // com.davils.kompress.core/DecompressionLimits.Companion.HARD_MAXIMUM_WINDOW_BYTES.<get-HARD_MAXIMUM_WINDOW_BYTES>|<get-HARD_MAXIMUM_WINDOW_BYTES>(){}[0]
+        final const val MINIMUM_WINDOW_BYTES // com.davils.kompress.core/DecompressionLimits.Companion.MINIMUM_WINDOW_BYTES|{}MINIMUM_WINDOW_BYTES[0]
+            final fun <get-MINIMUM_WINDOW_BYTES>(): kotlin/Int // com.davils.kompress.core/DecompressionLimits.Companion.MINIMUM_WINDOW_BYTES.<get-MINIMUM_WINDOW_BYTES>|<get-MINIMUM_WINDOW_BYTES>(){}[0]
+        final const val RATIO_GRACE_BYTES // com.davils.kompress.core/DecompressionLimits.Companion.RATIO_GRACE_BYTES|{}RATIO_GRACE_BYTES[0]
+            final fun <get-RATIO_GRACE_BYTES>(): kotlin/Long // com.davils.kompress.core/DecompressionLimits.Companion.RATIO_GRACE_BYTES.<get-RATIO_GRACE_BYTES>|<get-RATIO_GRACE_BYTES>(){}[0]
+
+        final val Default // com.davils.kompress.core/DecompressionLimits.Companion.Default|{}Default[0]
+            final fun <get-Default>(): com.davils.kompress.core/DecompressionLimits // com.davils.kompress.core/DecompressionLimits.Companion.Default.<get-Default>|<get-Default>(){}[0]
+    }
+}
+
+final class com.davils.kompress.core/EntryPath { // com.davils.kompress.core/EntryPath|null[0]
+    final val isDirectory // com.davils.kompress.core/EntryPath.isDirectory|{}isDirectory[0]
+        final fun <get-isDirectory>(): kotlin/Boolean // com.davils.kompress.core/EntryPath.isDirectory.<get-isDirectory>|<get-isDirectory>(){}[0]
+    final val segments // com.davils.kompress.core/EntryPath.segments|{}segments[0]
+        final fun <get-segments>(): kotlin.collections/List<kotlin/String> // com.davils.kompress.core/EntryPath.segments.<get-segments>|<get-segments>(){}[0]
+    final val value // com.davils.kompress.core/EntryPath.value|{}value[0]
+        final fun <get-value>(): kotlin/String // com.davils.kompress.core/EntryPath.value.<get-value>|<get-value>(){}[0]
+
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.davils.kompress.core/EntryPath.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.davils.kompress.core/EntryPath.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // com.davils.kompress.core/EntryPath.toString|toString(){}[0]
+
+    final object Companion { // com.davils.kompress.core/EntryPath.Companion|null[0]
+        final const val DEFAULT_MAXIMUM_LENGTH // com.davils.kompress.core/EntryPath.Companion.DEFAULT_MAXIMUM_LENGTH|{}DEFAULT_MAXIMUM_LENGTH[0]
+            final fun <get-DEFAULT_MAXIMUM_LENGTH>(): kotlin/Int // com.davils.kompress.core/EntryPath.Companion.DEFAULT_MAXIMUM_LENGTH.<get-DEFAULT_MAXIMUM_LENGTH>|<get-DEFAULT_MAXIMUM_LENGTH>(){}[0]
+        final const val HARD_MAXIMUM_LENGTH // com.davils.kompress.core/EntryPath.Companion.HARD_MAXIMUM_LENGTH|{}HARD_MAXIMUM_LENGTH[0]
+            final fun <get-HARD_MAXIMUM_LENGTH>(): kotlin/Int // com.davils.kompress.core/EntryPath.Companion.HARD_MAXIMUM_LENGTH.<get-HARD_MAXIMUM_LENGTH>|<get-HARD_MAXIMUM_LENGTH>(){}[0]
+
+        final fun parse(kotlin/String, kotlin/Int = ...): com.davils.kompress.core/EntryPath // com.davils.kompress.core/EntryPath.Companion.parse|parse(kotlin.String;kotlin.Int){}[0]
+    }
+}
+
+final object com.davils.kompress.core.codec/PrefixCodes { // com.davils.kompress.core.codec/PrefixCodes|null[0]
+    final fun codes(kotlin/IntArray): kotlin/IntArray // com.davils.kompress.core.codec/PrefixCodes.codes|codes(kotlin.IntArray){}[0]
+    final fun lengths(kotlin/IntArray, kotlin/Int): kotlin/IntArray // com.davils.kompress.core.codec/PrefixCodes.lengths|lengths(kotlin.IntArray;kotlin.Int){}[0]
+}
+
+final fun (com.davils.kompress.core/Compression).com.davils.kompress.core/compress(kotlinx.io.bytestring/ByteString): kotlinx.io.bytestring/ByteString // com.davils.kompress.core/compress|compress@com.davils.kompress.core.Compression(kotlinx.io.bytestring.ByteString){}[0]
+final fun (com.davils.kompress.core/Compression).com.davils.kompress.core/decompress(kotlinx.io.bytestring/ByteString): kotlinx.io.bytestring/ByteString // com.davils.kompress.core/decompress|decompress@com.davils.kompress.core.Compression(kotlinx.io.bytestring.ByteString){}[0]
+final suspend fun (com.davils.kompress.core/Compression).com.davils.kompress.core/compress(com.davils.kompress.core/ByteInput, com.davils.kompress.core/ByteOutput) // com.davils.kompress.core/compress|compress@com.davils.kompress.core.Compression(com.davils.kompress.core.ByteInput;com.davils.kompress.core.ByteOutput){}[0]
+final suspend fun (com.davils.kompress.core/Compression).com.davils.kompress.core/decompress(com.davils.kompress.core/ByteInput, com.davils.kompress.core/ByteOutput) // com.davils.kompress.core/decompress|decompress@com.davils.kompress.core.Compression(com.davils.kompress.core.ByteInput;com.davils.kompress.core.ByteOutput){}[0]
+
+// Targets: [native]
+final class com.davils.kompress.core/ExtractionTarget { // com.davils.kompress.core/ExtractionTarget|null[0]
+    final suspend fun directory(com.davils.kompress.core/EntryPath) // com.davils.kompress.core/ExtractionTarget.directory|directory(com.davils.kompress.core.EntryPath){}[0]
+    final suspend fun file(com.davils.kompress.core/EntryPath, kotlin.coroutines/SuspendFunction1<com.davils.kompress.core/ByteOutput, kotlin/Unit>) // com.davils.kompress.core/ExtractionTarget.file|file(com.davils.kompress.core.EntryPath;kotlin.coroutines.SuspendFunction1<com.davils.kompress.core.ByteOutput,kotlin.Unit>){}[0]
+
+    final object Companion { // com.davils.kompress.core/ExtractionTarget.Companion|null[0]
+        final suspend fun <#A2: kotlin/Any?> into(com.davils.katalog.files/DiskDirectory, kotlin.coroutines/SuspendFunction1<com.davils.kompress.core/ExtractionTarget, #A2>): #A2 // com.davils.kompress.core/ExtractionTarget.Companion.into|into(com.davils.katalog.files.DiskDirectory;kotlin.coroutines.SuspendFunction1<com.davils.kompress.core.ExtractionTarget,0:0>){0§<kotlin.Any?>}[0]
+    }
+}
+
+// Targets: [native]
+final suspend fun <#A: kotlin/Any?> (com.davils.katalog.files/DiskFile).com.davils.kompress.core/withByteInput(kotlin.coroutines/SuspendFunction1<com.davils.kompress.core/ByteInput, #A>): #A // com.davils.kompress.core/withByteInput|withByteInput@com.davils.katalog.files.DiskFile(kotlin.coroutines.SuspendFunction1<com.davils.kompress.core.ByteInput,0:0>){0§<kotlin.Any?>}[0]
+
+// Targets: [native]
+final suspend fun <#A: kotlin/Any?> (com.davils.katalog.files/DiskFile).com.davils.kompress.core/withNewByteOutput(kotlin.coroutines/SuspendFunction1<com.davils.kompress.core/ByteOutput, #A>): #A // com.davils.kompress.core/withNewByteOutput|withNewByteOutput@com.davils.katalog.files.DiskFile(kotlin.coroutines.SuspendFunction1<com.davils.kompress.core.ByteOutput,0:0>){0§<kotlin.Any?>}[0]

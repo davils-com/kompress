@@ -1,0 +1,168 @@
+public abstract interface class com/davils/kompress/core/ByteInput {
+	public abstract fun read ([BIILkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public abstract interface class com/davils/kompress/core/ByteOutput {
+	public abstract fun write ([BIILkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public abstract interface class com/davils/kompress/core/Compression {
+	public abstract fun compressing (Lkotlinx/io/RawSink;)Lkotlinx/io/RawSink;
+	public abstract fun decompressing (Lkotlinx/io/RawSource;)Lkotlinx/io/RawSource;
+}
+
+public final class com/davils/kompress/core/CompressionException : java/io/IOException {
+	public fun <init> (Lcom/davils/kompress/core/CompressionFailure;Ljava/lang/String;)V
+	public final fun getFailure ()Lcom/davils/kompress/core/CompressionFailure;
+}
+
+public final class com/davils/kompress/core/CompressionFailure : java/lang/Enum {
+	public static final field ChecksumMismatch Lcom/davils/kompress/core/CompressionFailure;
+	public static final field Corrupt Lcom/davils/kompress/core/CompressionFailure;
+	public static final field LimitExceeded Lcom/davils/kompress/core/CompressionFailure;
+	public static final field TrailingData Lcom/davils/kompress/core/CompressionFailure;
+	public static final field Truncated Lcom/davils/kompress/core/CompressionFailure;
+	public static final field UnsafeEntry Lcom/davils/kompress/core/CompressionFailure;
+	public static final field Unsupported Lcom/davils/kompress/core/CompressionFailure;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/davils/kompress/core/CompressionFailure;
+	public static fun values ()[Lcom/davils/kompress/core/CompressionFailure;
+}
+
+public final class com/davils/kompress/core/CompressionsKt {
+	public static final fun compress (Lcom/davils/kompress/core/Compression;Lkotlinx/io/bytestring/ByteString;)Lkotlinx/io/bytestring/ByteString;
+	public static final fun decompress (Lcom/davils/kompress/core/Compression;Lkotlinx/io/bytestring/ByteString;)Lkotlinx/io/bytestring/ByteString;
+}
+
+public final class com/davils/kompress/core/DecompressionLimits : com/davils/kore/core/validation/Validatable {
+	public static final field Companion Lcom/davils/kompress/core/DecompressionLimits$Companion;
+	public static final field HARD_MAXIMUM_MEMBERS I
+	public static final field HARD_MAXIMUM_METADATA_BYTES I
+	public static final field HARD_MAXIMUM_OUTPUT_BYTES J
+	public static final field HARD_MAXIMUM_RATIO I
+	public static final field HARD_MAXIMUM_WINDOW_BYTES I
+	public static final field MINIMUM_WINDOW_BYTES I
+	public static final field RATIO_GRACE_BYTES J
+	public fun <init> ()V
+	public fun <init> (JIIII)V
+	public synthetic fun <init> (JIIIIILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getMaximumMembers ()I
+	public final fun getMaximumMetadataBytes ()I
+	public final fun getMaximumOutputBytes ()J
+	public final fun getMaximumRatio ()I
+	public final fun getMaximumWindowBytes ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+	public fun validate (Lcom/davils/kore/core/validation/ValidationScope;)V
+}
+
+public final class com/davils/kompress/core/DecompressionLimits$Companion {
+	public final fun getDefault ()Lcom/davils/kompress/core/DecompressionLimits;
+}
+
+public final class com/davils/kompress/core/DiskInputsKt {
+	public static final fun withByteInput (Lcom/davils/katalog/files/DiskFile;Lkotlin/jvm/functions/Function2;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static final fun withNewByteOutput (Lcom/davils/katalog/files/DiskFile;Lkotlin/jvm/functions/Function2;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class com/davils/kompress/core/EntryPath {
+	public static final field Companion Lcom/davils/kompress/core/EntryPath$Companion;
+	public static final field DEFAULT_MAXIMUM_LENGTH I
+	public static final field HARD_MAXIMUM_LENGTH I
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getSegments ()Ljava/util/List;
+	public final fun getValue ()Ljava/lang/String;
+	public fun hashCode ()I
+	public final fun isDirectory ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/kompress/core/EntryPath$Companion {
+	public final fun parse (Ljava/lang/String;I)Lcom/davils/kompress/core/EntryPath;
+	public static synthetic fun parse$default (Lcom/davils/kompress/core/EntryPath$Companion;Ljava/lang/String;IILjava/lang/Object;)Lcom/davils/kompress/core/EntryPath;
+}
+
+public final class com/davils/kompress/core/ExtractionTarget {
+	public static final field Companion Lcom/davils/kompress/core/ExtractionTarget$Companion;
+	public final fun directory (Lcom/davils/kompress/core/EntryPath;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun file (Lcom/davils/kompress/core/EntryPath;Lkotlin/jvm/functions/Function2;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class com/davils/kompress/core/ExtractionTarget$Companion {
+	public final fun into (Lcom/davils/katalog/files/DiskDirectory;Lkotlin/jvm/functions/Function2;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class com/davils/kompress/core/SuspendingCompressionsKt {
+	public static final fun compress (Lcom/davils/kompress/core/Compression;Lcom/davils/kompress/core/ByteInput;Lcom/davils/kompress/core/ByteOutput;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static final fun decompress (Lcom/davils/kompress/core/Compression;Lcom/davils/kompress/core/ByteInput;Lcom/davils/kompress/core/ByteOutput;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class com/davils/kompress/core/checksum/Adler32 {
+	public fun <init> ()V
+	public final fun getValue ()J
+	public final fun reset ()V
+	public fun toString ()Ljava/lang/String;
+	public final fun update (I)V
+	public final fun update ([BII)V
+	public static synthetic fun update$default (Lcom/davils/kompress/core/checksum/Adler32;[BIIILjava/lang/Object;)V
+}
+
+public final class com/davils/kompress/core/checksum/Crc32 {
+	public fun <init> ()V
+	public final fun getValue ()J
+	public final fun reset ()V
+	public fun toString ()Ljava/lang/String;
+	public final fun update (I)V
+	public final fun update ([BII)V
+	public static synthetic fun update$default (Lcom/davils/kompress/core/checksum/Crc32;[BIIILjava/lang/Object;)V
+}
+
+public final class com/davils/kompress/core/codec/BitReader {
+	public fun <init> (Lkotlinx/io/Source;)V
+	public final fun alignToByte ()I
+	public final fun getBitsAvailable ()I
+	public final fun getBytesRead ()J
+	public final fun isExhausted ()Z
+	public final fun peek (I)I
+	public final fun read (I)I
+	public final fun readAlignedBytes ([BII)V
+	public final fun readBit ()Z
+	public final fun skip (I)V
+	public final fun takeUnreadBytes ()[B
+}
+
+public final class com/davils/kompress/core/codec/BitWriter {
+	public fun <init> (Lkotlinx/io/Sink;)V
+	public final fun alignToByte ()V
+	public final fun getBytesWritten ()J
+	public final fun getPendingBits ()I
+	public final fun write (II)V
+	public final fun writeAlignedBytes ([BII)V
+}
+
+public final class com/davils/kompress/core/codec/PrefixCodes {
+	public static final field INSTANCE Lcom/davils/kompress/core/codec/PrefixCodes;
+	public final fun codes ([I)[I
+	public final fun lengths ([II)[I
+}
+
+public final class com/davils/kompress/core/codec/PrefixDecoder {
+	public static final field Companion Lcom/davils/kompress/core/codec/PrefixDecoder$Companion;
+	public final fun decode (Lcom/davils/kompress/core/codec/BitReader;)I
+}
+
+public final class com/davils/kompress/core/codec/PrefixDecoder$Companion {
+	public final fun of ([IZ)Lcom/davils/kompress/core/codec/PrefixDecoder;
+	public static synthetic fun of$default (Lcom/davils/kompress/core/codec/PrefixDecoder$Companion;[IZILjava/lang/Object;)Lcom/davils/kompress/core/codec/PrefixDecoder;
+	public final fun single (I)Lcom/davils/kompress/core/codec/PrefixDecoder;
+}
+
+public final class com/davils/kompress/core/codec/RefillingSource : kotlinx/io/RawSource {
+	public fun <init> (Lcom/davils/kompress/core/ByteInput;I)V
+	public synthetic fun <init> (Lcom/davils/kompress/core/ByteInput;IILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun close ()V
+	public fun readAtMostTo (Lkotlinx/io/Buffer;J)J
+	public final fun topUp (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
