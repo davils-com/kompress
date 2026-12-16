@@ -1,0 +1,68 @@
+public final class com/davils/kompress/deflate/Deflate : com/davils/kompress/core/Compression {
+	public fun <init> ()V
+	public fun <init> (Lcom/davils/kompress/deflate/DeflateOptions;Lcom/davils/kompress/core/DecompressionLimits;)V
+	public synthetic fun <init> (Lcom/davils/kompress/deflate/DeflateOptions;Lcom/davils/kompress/core/DecompressionLimits;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun compressing (Lkotlinx/io/RawSink;)Lkotlinx/io/RawSink;
+	public fun decompressing (Lkotlinx/io/RawSource;)Lkotlinx/io/RawSource;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getLimits ()Lcom/davils/kompress/core/DecompressionLimits;
+	public final fun getOptions ()Lcom/davils/kompress/deflate/DeflateOptions;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/kompress/deflate/DeflateDecoder {
+	public fun <init> (Lcom/davils/kompress/core/codec/BitReader;Lcom/davils/kompress/deflate/OutputGuard;)V
+	public final fun isFinished ()Z
+	public final fun read ([BII)I
+	public final fun reset ()V
+}
+
+public final class com/davils/kompress/deflate/DeflateEncoder {
+	public fun <init> (Lkotlinx/io/Sink;Lcom/davils/kompress/deflate/DeflateOptions;)V
+	public final fun finish ()V
+	public final fun flush ()V
+	public final fun write ([BII)V
+}
+
+public final class com/davils/kompress/deflate/DeflateOptions : com/davils/kore/core/validation/Validatable {
+	public static final field Companion Lcom/davils/kompress/deflate/DeflateOptions$Companion;
+	public static final field DEFAULT_LEVEL I
+	public static final field MAXIMUM_LEVEL I
+	public static final field MINIMUM_LEVEL I
+	public fun <init> ()V
+	public fun <init> (I)V
+	public synthetic fun <init> (IILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getLevel ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+	public fun validate (Lcom/davils/kore/core/validation/ValidationScope;)V
+}
+
+public final class com/davils/kompress/deflate/DeflateOptions$Companion {
+	public final fun getDefault ()Lcom/davils/kompress/deflate/DeflateOptions;
+}
+
+public final class com/davils/kompress/deflate/OutputGuard {
+	public fun <init> (Lcom/davils/kompress/core/DecompressionLimits;)V
+	public final fun allowance (I)I
+	public final fun getOutputBytes ()J
+	public final fun record (IJ)V
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/kompress/deflate/Zlib : com/davils/kompress/core/Compression {
+	public fun <init> ()V
+	public fun <init> (Lcom/davils/kompress/deflate/DeflateOptions;Lcom/davils/kompress/core/DecompressionLimits;Lkotlinx/io/bytestring/ByteString;)V
+	public synthetic fun <init> (Lcom/davils/kompress/deflate/DeflateOptions;Lcom/davils/kompress/core/DecompressionLimits;Lkotlinx/io/bytestring/ByteString;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun compressing (Lkotlinx/io/RawSink;)Lkotlinx/io/RawSink;
+	public fun decompressing (Lkotlinx/io/RawSource;)Lkotlinx/io/RawSource;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDictionary ()Lkotlinx/io/bytestring/ByteString;
+	public final fun getLimits ()Lcom/davils/kompress/core/DecompressionLimits;
+	public final fun getOptions ()Lcom/davils/kompress/deflate/DeflateOptions;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+

@@ -1,0 +1,92 @@
+// Klib ABI Dump
+// Targets: [linuxX64, macosArm64, mingwX64, wasmJs]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <com.davils:kompress-deflate>
+final class com.davils.kompress.deflate/Deflate : com.davils.kompress.core/Compression { // com.davils.kompress.deflate/Deflate|null[0]
+    constructor <init>(com.davils.kompress.deflate/DeflateOptions = ..., com.davils.kompress.core/DecompressionLimits = ...) // com.davils.kompress.deflate/Deflate.<init>|<init>(com.davils.kompress.deflate.DeflateOptions;com.davils.kompress.core.DecompressionLimits){}[0]
+
+    final val limits // com.davils.kompress.deflate/Deflate.limits|{}limits[0]
+        final fun <get-limits>(): com.davils.kompress.core/DecompressionLimits // com.davils.kompress.deflate/Deflate.limits.<get-limits>|<get-limits>(){}[0]
+    final val options // com.davils.kompress.deflate/Deflate.options|{}options[0]
+        final fun <get-options>(): com.davils.kompress.deflate/DeflateOptions // com.davils.kompress.deflate/Deflate.options.<get-options>|<get-options>(){}[0]
+
+    final fun compressing(kotlinx.io/RawSink): kotlinx.io/RawSink // com.davils.kompress.deflate/Deflate.compressing|compressing(kotlinx.io.RawSink){}[0]
+    final fun decompressing(kotlinx.io/RawSource): kotlinx.io/RawSource // com.davils.kompress.deflate/Deflate.decompressing|decompressing(kotlinx.io.RawSource){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.davils.kompress.deflate/Deflate.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.davils.kompress.deflate/Deflate.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // com.davils.kompress.deflate/Deflate.toString|toString(){}[0]
+}
+
+final class com.davils.kompress.deflate/DeflateDecoder { // com.davils.kompress.deflate/DeflateDecoder|null[0]
+    constructor <init>(com.davils.kompress.core.codec/BitReader, com.davils.kompress.deflate/OutputGuard) // com.davils.kompress.deflate/DeflateDecoder.<init>|<init>(com.davils.kompress.core.codec.BitReader;com.davils.kompress.deflate.OutputGuard){}[0]
+
+    final val isFinished // com.davils.kompress.deflate/DeflateDecoder.isFinished|{}isFinished[0]
+        final fun <get-isFinished>(): kotlin/Boolean // com.davils.kompress.deflate/DeflateDecoder.isFinished.<get-isFinished>|<get-isFinished>(){}[0]
+
+    final fun read(kotlin/ByteArray, kotlin/Int, kotlin/Int): kotlin/Int // com.davils.kompress.deflate/DeflateDecoder.read|read(kotlin.ByteArray;kotlin.Int;kotlin.Int){}[0]
+    final fun reset() // com.davils.kompress.deflate/DeflateDecoder.reset|reset(){}[0]
+}
+
+final class com.davils.kompress.deflate/DeflateEncoder { // com.davils.kompress.deflate/DeflateEncoder|null[0]
+    constructor <init>(kotlinx.io/Sink, com.davils.kompress.deflate/DeflateOptions) // com.davils.kompress.deflate/DeflateEncoder.<init>|<init>(kotlinx.io.Sink;com.davils.kompress.deflate.DeflateOptions){}[0]
+
+    final fun finish() // com.davils.kompress.deflate/DeflateEncoder.finish|finish(){}[0]
+    final fun flush() // com.davils.kompress.deflate/DeflateEncoder.flush|flush(){}[0]
+    final fun write(kotlin/ByteArray, kotlin/Int, kotlin/Int) // com.davils.kompress.deflate/DeflateEncoder.write|write(kotlin.ByteArray;kotlin.Int;kotlin.Int){}[0]
+}
+
+final class com.davils.kompress.deflate/DeflateOptions : com.davils.kore.core.validation/Validatable { // com.davils.kompress.deflate/DeflateOptions|null[0]
+    constructor <init>(kotlin/Int = ...) // com.davils.kompress.deflate/DeflateOptions.<init>|<init>(kotlin.Int){}[0]
+
+    final val level // com.davils.kompress.deflate/DeflateOptions.level|{}level[0]
+        final fun <get-level>(): kotlin/Int // com.davils.kompress.deflate/DeflateOptions.level.<get-level>|<get-level>(){}[0]
+
+    final fun (com.davils.kore.core.validation/ValidationScope).validate() // com.davils.kompress.deflate/DeflateOptions.validate|validate@com.davils.kore.core.validation.ValidationScope(){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.davils.kompress.deflate/DeflateOptions.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.davils.kompress.deflate/DeflateOptions.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // com.davils.kompress.deflate/DeflateOptions.toString|toString(){}[0]
+
+    final object Companion { // com.davils.kompress.deflate/DeflateOptions.Companion|null[0]
+        final const val DEFAULT_LEVEL // com.davils.kompress.deflate/DeflateOptions.Companion.DEFAULT_LEVEL|{}DEFAULT_LEVEL[0]
+            final fun <get-DEFAULT_LEVEL>(): kotlin/Int // com.davils.kompress.deflate/DeflateOptions.Companion.DEFAULT_LEVEL.<get-DEFAULT_LEVEL>|<get-DEFAULT_LEVEL>(){}[0]
+        final const val MAXIMUM_LEVEL // com.davils.kompress.deflate/DeflateOptions.Companion.MAXIMUM_LEVEL|{}MAXIMUM_LEVEL[0]
+            final fun <get-MAXIMUM_LEVEL>(): kotlin/Int // com.davils.kompress.deflate/DeflateOptions.Companion.MAXIMUM_LEVEL.<get-MAXIMUM_LEVEL>|<get-MAXIMUM_LEVEL>(){}[0]
+        final const val MINIMUM_LEVEL // com.davils.kompress.deflate/DeflateOptions.Companion.MINIMUM_LEVEL|{}MINIMUM_LEVEL[0]
+            final fun <get-MINIMUM_LEVEL>(): kotlin/Int // com.davils.kompress.deflate/DeflateOptions.Companion.MINIMUM_LEVEL.<get-MINIMUM_LEVEL>|<get-MINIMUM_LEVEL>(){}[0]
+
+        final val Default // com.davils.kompress.deflate/DeflateOptions.Companion.Default|{}Default[0]
+            final fun <get-Default>(): com.davils.kompress.deflate/DeflateOptions // com.davils.kompress.deflate/DeflateOptions.Companion.Default.<get-Default>|<get-Default>(){}[0]
+    }
+}
+
+final class com.davils.kompress.deflate/OutputGuard { // com.davils.kompress.deflate/OutputGuard|null[0]
+    constructor <init>(com.davils.kompress.core/DecompressionLimits) // com.davils.kompress.deflate/OutputGuard.<init>|<init>(com.davils.kompress.core.DecompressionLimits){}[0]
+
+    final var outputBytes // com.davils.kompress.deflate/OutputGuard.outputBytes|{}outputBytes[0]
+        final fun <get-outputBytes>(): kotlin/Long // com.davils.kompress.deflate/OutputGuard.outputBytes.<get-outputBytes>|<get-outputBytes>(){}[0]
+
+    final fun allowance(kotlin/Int): kotlin/Int // com.davils.kompress.deflate/OutputGuard.allowance|allowance(kotlin.Int){}[0]
+    final fun record(kotlin/Int, kotlin/Long) // com.davils.kompress.deflate/OutputGuard.record|record(kotlin.Int;kotlin.Long){}[0]
+    final fun toString(): kotlin/String // com.davils.kompress.deflate/OutputGuard.toString|toString(){}[0]
+}
+
+final class com.davils.kompress.deflate/Zlib : com.davils.kompress.core/Compression { // com.davils.kompress.deflate/Zlib|null[0]
+    constructor <init>(com.davils.kompress.deflate/DeflateOptions = ..., com.davils.kompress.core/DecompressionLimits = ..., kotlinx.io.bytestring/ByteString? = ...) // com.davils.kompress.deflate/Zlib.<init>|<init>(com.davils.kompress.deflate.DeflateOptions;com.davils.kompress.core.DecompressionLimits;kotlinx.io.bytestring.ByteString?){}[0]
+
+    final val dictionary // com.davils.kompress.deflate/Zlib.dictionary|{}dictionary[0]
+        final fun <get-dictionary>(): kotlinx.io.bytestring/ByteString? // com.davils.kompress.deflate/Zlib.dictionary.<get-dictionary>|<get-dictionary>(){}[0]
+    final val limits // com.davils.kompress.deflate/Zlib.limits|{}limits[0]
+        final fun <get-limits>(): com.davils.kompress.core/DecompressionLimits // com.davils.kompress.deflate/Zlib.limits.<get-limits>|<get-limits>(){}[0]
+    final val options // com.davils.kompress.deflate/Zlib.options|{}options[0]
+        final fun <get-options>(): com.davils.kompress.deflate/DeflateOptions // com.davils.kompress.deflate/Zlib.options.<get-options>|<get-options>(){}[0]
+
+    final fun compressing(kotlinx.io/RawSink): kotlinx.io/RawSink // com.davils.kompress.deflate/Zlib.compressing|compressing(kotlinx.io.RawSink){}[0]
+    final fun decompressing(kotlinx.io/RawSource): kotlinx.io/RawSource // com.davils.kompress.deflate/Zlib.decompressing|decompressing(kotlinx.io.RawSource){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.davils.kompress.deflate/Zlib.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.davils.kompress.deflate/Zlib.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // com.davils.kompress.deflate/Zlib.toString|toString(){}[0]
+}
