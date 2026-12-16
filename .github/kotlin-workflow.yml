@@ -34,10 +34,8 @@ check:
       - "kompress-brotli/build/libs/*.jar"
 
 policy:
-  # Paths, line breaks and file systems differ on Windows, which the archive formats must handle, so develop, main and
-  # a tag run there too. develop also runs on macOS, the only host whose tests reach the macosArm64 target.
-  # kotlin-workflow makes it an optional runner there, which runs only the tests of its own platform and holds nothing
-  # up.
+  # Paths, line breaks and file systems differ on Windows, which the archive formats must handle, and only macOS reaches
+  # the tests of the macosArm64 target, so develop, main and a tag run on Linux, Windows and macOS.
   push-develop:
     stages: [check, snapshot]
     os: [ubuntu-latest, windows-latest, macos-latest]
@@ -45,12 +43,12 @@ policy:
       check:
         reproducible: { enabled: true }
   push-main:
-    os: [ubuntu-latest, windows-latest]
+    os: [ubuntu-latest, windows-latest, macos-latest]
     overrides:
       check:
         reproducible: { enabled: true }
   tag:
-    os: [ubuntu-latest, windows-latest]
+    os: [ubuntu-latest, windows-latest, macos-latest]
 
 security:
   gradle:
