@@ -1,0 +1,22 @@
+// Klib ABI Dump
+// Targets: [linuxX64, macosArm64, mingwX64, wasmJs]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <com.davils:kompress-gzip>
+final class com.davils.kompress.gzip/Gzip : com.davils.kompress.core/Compression { // com.davils.kompress.gzip/Gzip|null[0]
+    constructor <init>(com.davils.kompress.deflate/DeflateOptions = ..., com.davils.kompress.core/DecompressionLimits = ...) // com.davils.kompress.gzip/Gzip.<init>|<init>(com.davils.kompress.deflate.DeflateOptions;com.davils.kompress.core.DecompressionLimits){}[0]
+
+    final val limits // com.davils.kompress.gzip/Gzip.limits|{}limits[0]
+        final fun <get-limits>(): com.davils.kompress.core/DecompressionLimits // com.davils.kompress.gzip/Gzip.limits.<get-limits>|<get-limits>(){}[0]
+    final val options // com.davils.kompress.gzip/Gzip.options|{}options[0]
+        final fun <get-options>(): com.davils.kompress.deflate/DeflateOptions // com.davils.kompress.gzip/Gzip.options.<get-options>|<get-options>(){}[0]
+
+    final fun compressing(kotlinx.io/RawSink): kotlinx.io/RawSink // com.davils.kompress.gzip/Gzip.compressing|compressing(kotlinx.io.RawSink){}[0]
+    final fun decompressing(kotlinx.io/RawSource): kotlinx.io/RawSource // com.davils.kompress.gzip/Gzip.decompressing|decompressing(kotlinx.io.RawSource){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.davils.kompress.gzip/Gzip.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.davils.kompress.gzip/Gzip.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // com.davils.kompress.gzip/Gzip.toString|toString(){}[0]
+}

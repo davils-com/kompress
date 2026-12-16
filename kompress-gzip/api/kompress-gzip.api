@@ -1,0 +1,13 @@
+public final class com/davils/kompress/gzip/Gzip : com/davils/kompress/core/Compression {
+	public fun <init> ()V
+	public fun <init> (Lcom/davils/kompress/deflate/DeflateOptions;Lcom/davils/kompress/core/DecompressionLimits;)V
+	public synthetic fun <init> (Lcom/davils/kompress/deflate/DeflateOptions;Lcom/davils/kompress/core/DecompressionLimits;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun compressing (Lkotlinx/io/RawSink;)Lkotlinx/io/RawSink;
+	public fun decompressing (Lkotlinx/io/RawSource;)Lkotlinx/io/RawSource;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getLimits ()Lcom/davils/kompress/core/DecompressionLimits;
+	public final fun getOptions ()Lcom/davils/kompress/deflate/DeflateOptions;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
