@@ -1,0 +1,95 @@
+public final class com/davils/kompress/tar/SpecialEntryPolicy : java/lang/Enum {
+	public static final field Refuse Lcom/davils/kompress/tar/SpecialEntryPolicy;
+	public static final field Skip Lcom/davils/kompress/tar/SpecialEntryPolicy;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/davils/kompress/tar/SpecialEntryPolicy;
+	public static fun values ()[Lcom/davils/kompress/tar/SpecialEntryPolicy;
+}
+
+public final class com/davils/kompress/tar/TarEntry {
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getGroupId ()J
+	public final fun getGroupName ()Ljava/lang/String;
+	public final fun getLinkTarget ()Lcom/davils/kompress/core/EntryPath;
+	public final fun getMode ()I
+	public final fun getModificationTime ()Lkotlin/time/Instant;
+	public final fun getPath ()Lcom/davils/kompress/core/EntryPath;
+	public final fun getSize ()J
+	public final fun getType ()Lcom/davils/kompress/tar/TarEntryType;
+	public final fun getUserId ()J
+	public final fun getUserName ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/kompress/tar/TarEntryType : java/lang/Enum {
+	public static final field BlockDevice Lcom/davils/kompress/tar/TarEntryType;
+	public static final field CharacterDevice Lcom/davils/kompress/tar/TarEntryType;
+	public static final field Directory Lcom/davils/kompress/tar/TarEntryType;
+	public static final field Fifo Lcom/davils/kompress/tar/TarEntryType;
+	public static final field File Lcom/davils/kompress/tar/TarEntryType;
+	public static final field HardLink Lcom/davils/kompress/tar/TarEntryType;
+	public static final field SymbolicLink Lcom/davils/kompress/tar/TarEntryType;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/davils/kompress/tar/TarEntryType;
+	public static fun values ()[Lcom/davils/kompress/tar/TarEntryType;
+}
+
+public final class com/davils/kompress/tar/TarExtractionKt {
+	public static final fun extractTo (Lcom/davils/kompress/tar/TarReader;Lcom/davils/katalog/files/DiskDirectory;Lcom/davils/kompress/tar/SpecialEntryPolicy;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun extractTo$default (Lcom/davils/kompress/tar/TarReader;Lcom/davils/katalog/files/DiskDirectory;Lcom/davils/kompress/tar/SpecialEntryPolicy;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+}
+
+public final class com/davils/kompress/tar/TarLimits : com/davils/kore/core/validation/Validatable {
+	public static final field Companion Lcom/davils/kompress/tar/TarLimits$Companion;
+	public static final field HARD_MAXIMUM_BYTES J
+	public static final field HARD_MAXIMUM_ENTRIES I
+	public static final field HARD_MAXIMUM_HEADER_BYTES I
+	public fun <init> ()V
+	public fun <init> (IIIJJ)V
+	public synthetic fun <init> (IIIJJILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getMaximumEntries ()I
+	public final fun getMaximumEntryBytes ()J
+	public final fun getMaximumHeaderBytes ()I
+	public final fun getMaximumNameLength ()I
+	public final fun getMaximumTotalBytes ()J
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+	public fun validate (Lcom/davils/kore/core/validation/ValidationScope;)V
+}
+
+public final class com/davils/kompress/tar/TarLimits$Companion {
+	public final fun getDefault ()Lcom/davils/kompress/tar/TarLimits;
+}
+
+public final class com/davils/kompress/tar/TarReader {
+	public fun <init> (Lcom/davils/kompress/core/ByteInput;Lcom/davils/kompress/tar/TarLimits;)V
+	public synthetic fun <init> (Lcom/davils/kompress/core/ByteInput;Lcom/davils/kompress/tar/TarLimits;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun content ()Lcom/davils/kompress/core/ByteInput;
+	public final fun next (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class com/davils/kompress/tar/TarWriter {
+	public static final field Companion Lcom/davils/kompress/tar/TarWriter$Companion;
+	public static final field DEFAULT_DIRECTORY_MODE I
+	public static final field DEFAULT_FILE_MODE I
+	public static final field MAXIMUM_MODE I
+	public fun <init> (Lcom/davils/kompress/core/ByteOutput;)V
+	public final fun directory (Lcom/davils/kompress/core/EntryPath;ILkotlin/time/Instant;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun directory$default (Lcom/davils/kompress/tar/TarWriter;Lcom/davils/kompress/core/EntryPath;ILkotlin/time/Instant;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public final fun file (Lcom/davils/kompress/core/EntryPath;JLcom/davils/kompress/core/ByteInput;ILkotlin/time/Instant;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun file (Lcom/davils/kompress/core/EntryPath;Lkotlinx/io/bytestring/ByteString;ILkotlin/time/Instant;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun file$default (Lcom/davils/kompress/tar/TarWriter;Lcom/davils/kompress/core/EntryPath;JLcom/davils/kompress/core/ByteInput;ILkotlin/time/Instant;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public static synthetic fun file$default (Lcom/davils/kompress/tar/TarWriter;Lcom/davils/kompress/core/EntryPath;Lkotlinx/io/bytestring/ByteString;ILkotlin/time/Instant;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public final fun finish (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun hardLink (Lcom/davils/kompress/core/EntryPath;Lcom/davils/kompress/core/EntryPath;Lkotlin/time/Instant;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun hardLink$default (Lcom/davils/kompress/tar/TarWriter;Lcom/davils/kompress/core/EntryPath;Lcom/davils/kompress/core/EntryPath;Lkotlin/time/Instant;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public final fun symbolicLink (Lcom/davils/kompress/core/EntryPath;Lcom/davils/kompress/core/EntryPath;Lkotlin/time/Instant;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun symbolicLink$default (Lcom/davils/kompress/tar/TarWriter;Lcom/davils/kompress/core/EntryPath;Lcom/davils/kompress/core/EntryPath;Lkotlin/time/Instant;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+}
+
+public final class com/davils/kompress/tar/TarWriter$Companion {
+	public final fun getEPOCH ()Lkotlin/time/Instant;
+}
+

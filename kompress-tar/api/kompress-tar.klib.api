@@ -1,0 +1,127 @@
+// Klib ABI Dump
+// Targets: [linuxX64, macosArm64, mingwX64, wasmJs]
+// Alias: native => [linuxX64, macosArm64, mingwX64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <com.davils:kompress-tar>
+final enum class com.davils.kompress.tar/SpecialEntryPolicy : kotlin/Enum<com.davils.kompress.tar/SpecialEntryPolicy> { // com.davils.kompress.tar/SpecialEntryPolicy|null[0]
+    enum entry Refuse // com.davils.kompress.tar/SpecialEntryPolicy.Refuse|null[0]
+    enum entry Skip // com.davils.kompress.tar/SpecialEntryPolicy.Skip|null[0]
+
+    final val entries // com.davils.kompress.tar/SpecialEntryPolicy.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<com.davils.kompress.tar/SpecialEntryPolicy> // com.davils.kompress.tar/SpecialEntryPolicy.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): com.davils.kompress.tar/SpecialEntryPolicy // com.davils.kompress.tar/SpecialEntryPolicy.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<com.davils.kompress.tar/SpecialEntryPolicy> // com.davils.kompress.tar/SpecialEntryPolicy.values|values#static(){}[0]
+}
+
+final enum class com.davils.kompress.tar/TarEntryType : kotlin/Enum<com.davils.kompress.tar/TarEntryType> { // com.davils.kompress.tar/TarEntryType|null[0]
+    enum entry BlockDevice // com.davils.kompress.tar/TarEntryType.BlockDevice|null[0]
+    enum entry CharacterDevice // com.davils.kompress.tar/TarEntryType.CharacterDevice|null[0]
+    enum entry Directory // com.davils.kompress.tar/TarEntryType.Directory|null[0]
+    enum entry Fifo // com.davils.kompress.tar/TarEntryType.Fifo|null[0]
+    enum entry File // com.davils.kompress.tar/TarEntryType.File|null[0]
+    enum entry HardLink // com.davils.kompress.tar/TarEntryType.HardLink|null[0]
+    enum entry SymbolicLink // com.davils.kompress.tar/TarEntryType.SymbolicLink|null[0]
+
+    final val entries // com.davils.kompress.tar/TarEntryType.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<com.davils.kompress.tar/TarEntryType> // com.davils.kompress.tar/TarEntryType.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): com.davils.kompress.tar/TarEntryType // com.davils.kompress.tar/TarEntryType.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<com.davils.kompress.tar/TarEntryType> // com.davils.kompress.tar/TarEntryType.values|values#static(){}[0]
+}
+
+final class com.davils.kompress.tar/TarEntry { // com.davils.kompress.tar/TarEntry|null[0]
+    final val groupId // com.davils.kompress.tar/TarEntry.groupId|{}groupId[0]
+        final fun <get-groupId>(): kotlin/Long // com.davils.kompress.tar/TarEntry.groupId.<get-groupId>|<get-groupId>(){}[0]
+    final val groupName // com.davils.kompress.tar/TarEntry.groupName|{}groupName[0]
+        final fun <get-groupName>(): kotlin/String // com.davils.kompress.tar/TarEntry.groupName.<get-groupName>|<get-groupName>(){}[0]
+    final val linkTarget // com.davils.kompress.tar/TarEntry.linkTarget|{}linkTarget[0]
+        final fun <get-linkTarget>(): com.davils.kompress.core/EntryPath? // com.davils.kompress.tar/TarEntry.linkTarget.<get-linkTarget>|<get-linkTarget>(){}[0]
+    final val mode // com.davils.kompress.tar/TarEntry.mode|{}mode[0]
+        final fun <get-mode>(): kotlin/Int // com.davils.kompress.tar/TarEntry.mode.<get-mode>|<get-mode>(){}[0]
+    final val modificationTime // com.davils.kompress.tar/TarEntry.modificationTime|{}modificationTime[0]
+        final fun <get-modificationTime>(): kotlin.time/Instant // com.davils.kompress.tar/TarEntry.modificationTime.<get-modificationTime>|<get-modificationTime>(){}[0]
+    final val path // com.davils.kompress.tar/TarEntry.path|{}path[0]
+        final fun <get-path>(): com.davils.kompress.core/EntryPath // com.davils.kompress.tar/TarEntry.path.<get-path>|<get-path>(){}[0]
+    final val size // com.davils.kompress.tar/TarEntry.size|{}size[0]
+        final fun <get-size>(): kotlin/Long // com.davils.kompress.tar/TarEntry.size.<get-size>|<get-size>(){}[0]
+    final val type // com.davils.kompress.tar/TarEntry.type|{}type[0]
+        final fun <get-type>(): com.davils.kompress.tar/TarEntryType // com.davils.kompress.tar/TarEntry.type.<get-type>|<get-type>(){}[0]
+    final val userId // com.davils.kompress.tar/TarEntry.userId|{}userId[0]
+        final fun <get-userId>(): kotlin/Long // com.davils.kompress.tar/TarEntry.userId.<get-userId>|<get-userId>(){}[0]
+    final val userName // com.davils.kompress.tar/TarEntry.userName|{}userName[0]
+        final fun <get-userName>(): kotlin/String // com.davils.kompress.tar/TarEntry.userName.<get-userName>|<get-userName>(){}[0]
+
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.davils.kompress.tar/TarEntry.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.davils.kompress.tar/TarEntry.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // com.davils.kompress.tar/TarEntry.toString|toString(){}[0]
+}
+
+final class com.davils.kompress.tar/TarLimits : com.davils.kore.core.validation/Validatable { // com.davils.kompress.tar/TarLimits|null[0]
+    constructor <init>(kotlin/Int = ..., kotlin/Int = ..., kotlin/Int = ..., kotlin/Long = ..., kotlin/Long = ...) // com.davils.kompress.tar/TarLimits.<init>|<init>(kotlin.Int;kotlin.Int;kotlin.Int;kotlin.Long;kotlin.Long){}[0]
+
+    final val maximumEntries // com.davils.kompress.tar/TarLimits.maximumEntries|{}maximumEntries[0]
+        final fun <get-maximumEntries>(): kotlin/Int // com.davils.kompress.tar/TarLimits.maximumEntries.<get-maximumEntries>|<get-maximumEntries>(){}[0]
+    final val maximumEntryBytes // com.davils.kompress.tar/TarLimits.maximumEntryBytes|{}maximumEntryBytes[0]
+        final fun <get-maximumEntryBytes>(): kotlin/Long // com.davils.kompress.tar/TarLimits.maximumEntryBytes.<get-maximumEntryBytes>|<get-maximumEntryBytes>(){}[0]
+    final val maximumHeaderBytes // com.davils.kompress.tar/TarLimits.maximumHeaderBytes|{}maximumHeaderBytes[0]
+        final fun <get-maximumHeaderBytes>(): kotlin/Int // com.davils.kompress.tar/TarLimits.maximumHeaderBytes.<get-maximumHeaderBytes>|<get-maximumHeaderBytes>(){}[0]
+    final val maximumNameLength // com.davils.kompress.tar/TarLimits.maximumNameLength|{}maximumNameLength[0]
+        final fun <get-maximumNameLength>(): kotlin/Int // com.davils.kompress.tar/TarLimits.maximumNameLength.<get-maximumNameLength>|<get-maximumNameLength>(){}[0]
+    final val maximumTotalBytes // com.davils.kompress.tar/TarLimits.maximumTotalBytes|{}maximumTotalBytes[0]
+        final fun <get-maximumTotalBytes>(): kotlin/Long // com.davils.kompress.tar/TarLimits.maximumTotalBytes.<get-maximumTotalBytes>|<get-maximumTotalBytes>(){}[0]
+
+    final fun (com.davils.kore.core.validation/ValidationScope).validate() // com.davils.kompress.tar/TarLimits.validate|validate@com.davils.kore.core.validation.ValidationScope(){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.davils.kompress.tar/TarLimits.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.davils.kompress.tar/TarLimits.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // com.davils.kompress.tar/TarLimits.toString|toString(){}[0]
+
+    final object Companion { // com.davils.kompress.tar/TarLimits.Companion|null[0]
+        final const val HARD_MAXIMUM_BYTES // com.davils.kompress.tar/TarLimits.Companion.HARD_MAXIMUM_BYTES|{}HARD_MAXIMUM_BYTES[0]
+            final fun <get-HARD_MAXIMUM_BYTES>(): kotlin/Long // com.davils.kompress.tar/TarLimits.Companion.HARD_MAXIMUM_BYTES.<get-HARD_MAXIMUM_BYTES>|<get-HARD_MAXIMUM_BYTES>(){}[0]
+        final const val HARD_MAXIMUM_ENTRIES // com.davils.kompress.tar/TarLimits.Companion.HARD_MAXIMUM_ENTRIES|{}HARD_MAXIMUM_ENTRIES[0]
+            final fun <get-HARD_MAXIMUM_ENTRIES>(): kotlin/Int // com.davils.kompress.tar/TarLimits.Companion.HARD_MAXIMUM_ENTRIES.<get-HARD_MAXIMUM_ENTRIES>|<get-HARD_MAXIMUM_ENTRIES>(){}[0]
+        final const val HARD_MAXIMUM_HEADER_BYTES // com.davils.kompress.tar/TarLimits.Companion.HARD_MAXIMUM_HEADER_BYTES|{}HARD_MAXIMUM_HEADER_BYTES[0]
+            final fun <get-HARD_MAXIMUM_HEADER_BYTES>(): kotlin/Int // com.davils.kompress.tar/TarLimits.Companion.HARD_MAXIMUM_HEADER_BYTES.<get-HARD_MAXIMUM_HEADER_BYTES>|<get-HARD_MAXIMUM_HEADER_BYTES>(){}[0]
+
+        final val Default // com.davils.kompress.tar/TarLimits.Companion.Default|{}Default[0]
+            final fun <get-Default>(): com.davils.kompress.tar/TarLimits // com.davils.kompress.tar/TarLimits.Companion.Default.<get-Default>|<get-Default>(){}[0]
+    }
+}
+
+final class com.davils.kompress.tar/TarReader { // com.davils.kompress.tar/TarReader|null[0]
+    constructor <init>(com.davils.kompress.core/ByteInput, com.davils.kompress.tar/TarLimits = ...) // com.davils.kompress.tar/TarReader.<init>|<init>(com.davils.kompress.core.ByteInput;com.davils.kompress.tar.TarLimits){}[0]
+
+    final fun content(): com.davils.kompress.core/ByteInput // com.davils.kompress.tar/TarReader.content|content(){}[0]
+    final suspend fun next(): com.davils.kompress.tar/TarEntry? // com.davils.kompress.tar/TarReader.next|next(){}[0]
+}
+
+final class com.davils.kompress.tar/TarWriter { // com.davils.kompress.tar/TarWriter|null[0]
+    constructor <init>(com.davils.kompress.core/ByteOutput) // com.davils.kompress.tar/TarWriter.<init>|<init>(com.davils.kompress.core.ByteOutput){}[0]
+
+    final suspend fun directory(com.davils.kompress.core/EntryPath, kotlin/Int = ..., kotlin.time/Instant = ...) // com.davils.kompress.tar/TarWriter.directory|directory(com.davils.kompress.core.EntryPath;kotlin.Int;kotlin.time.Instant){}[0]
+    final suspend fun file(com.davils.kompress.core/EntryPath, kotlin/Long, com.davils.kompress.core/ByteInput, kotlin/Int = ..., kotlin.time/Instant = ...) // com.davils.kompress.tar/TarWriter.file|file(com.davils.kompress.core.EntryPath;kotlin.Long;com.davils.kompress.core.ByteInput;kotlin.Int;kotlin.time.Instant){}[0]
+    final suspend fun file(com.davils.kompress.core/EntryPath, kotlinx.io.bytestring/ByteString, kotlin/Int = ..., kotlin.time/Instant = ...) // com.davils.kompress.tar/TarWriter.file|file(com.davils.kompress.core.EntryPath;kotlinx.io.bytestring.ByteString;kotlin.Int;kotlin.time.Instant){}[0]
+    final suspend fun finish() // com.davils.kompress.tar/TarWriter.finish|finish(){}[0]
+    final suspend fun hardLink(com.davils.kompress.core/EntryPath, com.davils.kompress.core/EntryPath, kotlin.time/Instant = ...) // com.davils.kompress.tar/TarWriter.hardLink|hardLink(com.davils.kompress.core.EntryPath;com.davils.kompress.core.EntryPath;kotlin.time.Instant){}[0]
+    final suspend fun symbolicLink(com.davils.kompress.core/EntryPath, com.davils.kompress.core/EntryPath, kotlin.time/Instant = ...) // com.davils.kompress.tar/TarWriter.symbolicLink|symbolicLink(com.davils.kompress.core.EntryPath;com.davils.kompress.core.EntryPath;kotlin.time.Instant){}[0]
+
+    final object Companion { // com.davils.kompress.tar/TarWriter.Companion|null[0]
+        final const val DEFAULT_DIRECTORY_MODE // com.davils.kompress.tar/TarWriter.Companion.DEFAULT_DIRECTORY_MODE|{}DEFAULT_DIRECTORY_MODE[0]
+            final fun <get-DEFAULT_DIRECTORY_MODE>(): kotlin/Int // com.davils.kompress.tar/TarWriter.Companion.DEFAULT_DIRECTORY_MODE.<get-DEFAULT_DIRECTORY_MODE>|<get-DEFAULT_DIRECTORY_MODE>(){}[0]
+        final const val DEFAULT_FILE_MODE // com.davils.kompress.tar/TarWriter.Companion.DEFAULT_FILE_MODE|{}DEFAULT_FILE_MODE[0]
+            final fun <get-DEFAULT_FILE_MODE>(): kotlin/Int // com.davils.kompress.tar/TarWriter.Companion.DEFAULT_FILE_MODE.<get-DEFAULT_FILE_MODE>|<get-DEFAULT_FILE_MODE>(){}[0]
+        final const val MAXIMUM_MODE // com.davils.kompress.tar/TarWriter.Companion.MAXIMUM_MODE|{}MAXIMUM_MODE[0]
+            final fun <get-MAXIMUM_MODE>(): kotlin/Int // com.davils.kompress.tar/TarWriter.Companion.MAXIMUM_MODE.<get-MAXIMUM_MODE>|<get-MAXIMUM_MODE>(){}[0]
+
+        final val EPOCH // com.davils.kompress.tar/TarWriter.Companion.EPOCH|{}EPOCH[0]
+            final fun <get-EPOCH>(): kotlin.time/Instant // com.davils.kompress.tar/TarWriter.Companion.EPOCH.<get-EPOCH>|<get-EPOCH>(){}[0]
+    }
+}
+
+// Targets: [native]
+final suspend fun (com.davils.kompress.tar/TarReader).com.davils.kompress.tar/extractTo(com.davils.katalog.files/DiskDirectory, com.davils.kompress.tar/SpecialEntryPolicy = ...): kotlin/Int // com.davils.kompress.tar/extractTo|extractTo@com.davils.kompress.tar.TarReader(com.davils.katalog.files.DiskDirectory;com.davils.kompress.tar.SpecialEntryPolicy){}[0]
