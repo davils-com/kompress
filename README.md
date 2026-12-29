@@ -44,7 +44,7 @@ dependencyResolutionManagement {
 ```kotlin
 // build.gradle.kts
 dependencies {
-    implementation(platform("com.davils:kompress-bom:1.0.1"))
+    implementation(platform("com.davils:kompress-bom:1.0.2"))
     implementation("com.davils:kompress-gzip")
     implementation("com.davils:kompress-brotli")
     implementation("com.davils:kompress-zip")
@@ -68,7 +68,7 @@ A Maven build imports the BOM, which manages the JVM artifact of every module:
         <dependency>
             <groupId>com.davils</groupId>
             <artifactId>kompress-bom</artifactId>
-            <version>1.0.1</version>
+            <version>1.0.2</version>
             <type>pom</type>
             <scope>import</scope>
         </dependency>
