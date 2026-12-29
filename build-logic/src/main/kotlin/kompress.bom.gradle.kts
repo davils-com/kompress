@@ -21,3 +21,25 @@ plugins {
     id("kompress.git-hooks")
     id("kompress.publish")
 }
+
+val jvmSuffix = "-jvm"
+val bomName: String = name
+val moduleNames: List<String> = rootProject.subprojects
+    .map { module -> module.name }
+    .filterNot { module -> module == bomName || module == "kompress-benchmark" }
+
+afterEvaluate {
+    val declared = configurations.getByName("api").dependencyConstraints.map { constraint -> constraint.name }
+    declared.forEach { module -> dependencies.constraints.add("api", "$group:$module$jvmSuffix:$version") }
+}
+
+val bomCheck: TaskProvider<BomCheck> = tasks.register<BomCheck>("kompressBomCheck") {
+    val pom = tasks.named<GenerateMavenPom>("generatePomFileForMavenPublication")
+    pomFile = layout.file(pom.map { task -> task.destination })
+    expected = moduleNames.flatMap { module -> listOf(module, module + jvmSuffix) }
+    dependsOn(pom)
+}
+
+tasks.named("check") {
+    dependsOn(bomCheck)
+}

@@ -16,7 +16,7 @@ critical infrastructure, with security and correctness first: every input may co
 | `kompress-brotli` | `com.davils:kompress-brotli` | `Brotli` (RFC 7932): decompression and compression at qualities 0 to 11, with the static dictionary |
 | `kompress-zip` | `com.davils:kompress-zip` | Reading, writing and safe extraction of zip archives with ZIP64, stored and deflate entries |
 | `kompress-tar` | `com.davils:kompress-tar` | Reading, writing and safe extraction of tar archives in the ustar and pax formats |
-| `kompress-bom` | `com.davils:kompress-bom` | The bill of materials of every module |
+| `kompress-bom` | `com.davils:kompress-bom` | The bill of materials of every module and of its `-jvm` artifact for Maven; `kompressBomCheck` compares the POM with the modules |
 | `kompress-benchmark` | - | JMH throughput benchmarks on the JVM; never published |
 | `build-logic` | - | One convention plugin per concern, composed by `kompress.kotlin-library` for a library module, `kompress.bom` for the BOM, `kompress.benchmark` for the benchmark module and `kompress.root` for the root project; they hold nothing but `plugins { }` and `kreate { }` |
 
@@ -128,8 +128,8 @@ extra fields, links and every count a format records.
   on the published modules through `benchmarksImplementation`. It is never published and has no API dump, no BOM
   entry and no release entry. `check` compiles the benchmarks and runs Detekt over them, but never runs JMH; the
   commands that do are in `CONTRIBUTING.md`.
-- `build-logic` holds no Kotlin classes, no tasks and no Gradle API calls beyond reading the version catalog. Every
-  plugin configures one concern and applies `kompress.base`:
+- `build-logic` holds no Kotlin classes, no tasks and no Gradle API calls beyond reading the version catalog, with one
+  exception: `BomCheck`, the task behind `kompressBomCheck`. Every plugin configures one concern and applies `kompress.base`:
 
   | Plugin | Configures |
   |---|---|
