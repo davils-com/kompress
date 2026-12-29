@@ -5,6 +5,19 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 1.0.1 - 2026-12-29
+
+### Changed
+
+- **kompress builds on Kore 3.5.0, katalog 2.0.2, Kreate 5.12.2 and the pipeline of kotlin-workflow 2.2.0.** The JVM
+  variants of every module now declare `org.gradle.jvm.version` 25, so Gradle refuses kompress on an older JDK when it
+  resolves the dependencies and not at run time. What kompress reads and writes is unchanged.
+
+### Fixed
+
+- **`kompress-bom` manages the `-jvm` artifact of every module**, such as `com.davils:kompress-gzip-jvm`, so a Maven
+  build that imports it needs no version of its own for them.
+
 ## 1.0.0 - 2026-12-16
 
 The first release of kompress, the compression library of Davils, for the JVM, WebAssembly and Kotlin/Native, built
