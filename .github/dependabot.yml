@@ -31,6 +31,9 @@ registries:
 #
 # The Kotlin version is never updated by Dependabot. It governs the language of the sources and the API level
 # consumers are compiled against, so raising it is a deliberate change.
+#
+# The annotations of JetBrains follow kotlinx-coroutines, which brings them to every module. A newer version in the
+# catalog reaches the benchmarks only, and Kreate refuses two versions of one module in a build.
 
 updates:
   - package-ecosystem: "gradle"
@@ -53,6 +56,7 @@ updates:
     ignore:
       - dependency-name: "org.jetbrains.kotlin:*"
       - dependency-name: "org.jetbrains.kotlin.jvm:*"
+      - dependency-name: "org.jetbrains:annotations"
 
   - package-ecosystem: "github-actions"
     directory: "/"
